@@ -1,5 +1,5 @@
 # FitLink
-## Your Size, Simplified.
+## Freedom to Feel.
 
 > **Virtual Enterprises (VE) Official Presentation & Web Application Prototype**
 
