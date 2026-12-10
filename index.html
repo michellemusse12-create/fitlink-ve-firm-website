@@ -306,6 +306,7 @@
   <header class="wave-header fixed inset-x-0 top-0 z-50">
     <nav class="mx-auto flex h-[120px] max-w-7xl items-center justify-between px-5 sm:px-8" aria-label="Main navigation">
       <a href="#home" class="group flex items-center gap-2.5" aria-label="FitLink home">
+        <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#pricing">Plans</a>
         <img id="fitlink-logo-header" class="fitlink-logo transition-transform group-hover:scale-[1.02]" src="./fitlink-logo.png" alt="FitLink — Freedom to Feel" />
       </a>
 
@@ -322,6 +323,7 @@
       </a>
       <button id="menu-button" class="grid h-10 w-10 place-items-center rounded-full border border-slate-200 text-slate-700 md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
         <i data-lucide="menu" class="h-5 w-5"></i>
+        <a class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50" href="#pricing">Plans</a>
       </button>
     </nav>
     <div id="mobile-menu" class="hidden border-t border-slate-200/70 bg-paper/95 px-5 py-4 backdrop-blur-xl md:hidden">
@@ -646,6 +648,85 @@
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
           <path fill="#8fc8ff" fill-opacity=".72" d="M0 47c157 34 269 46 417 8 145-38 260-31 390 4 139 37 262 35 414-4 86-22 150-21 219-5v70H0Z"/>
           <path fill="#4ca9f5" fill-opacity=".52" d="M0 57c158 35 281 26 420 0 149-28 247-6 378 26 140 34 272 23 416-13 82-20 155-22 226-6v56H0Z"/>
+    <section id="pricing" class="relative overflow-hidden pb-36 pt-24 sm:pb-40 sm:pt-32">
+      <div class="pointer-events-none absolute -right-32 top-12 h-96 w-96 rounded-full bg-ice/30 blur-3xl"></div>
+      <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="mb-4 text-xs font-bold uppercase tracking-[.22em] text-electric">FitLink plans</p>
+          <h2 class="serif text-4xl font-bold tracking-[-.04em] text-slate-950 sm:text-5xl">The right plan for <span class="text-electric">your fit.</span></h2>
+          <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-600">Choose a plan to continue to its Virtual Enterprise purchase page, where current pricing and checkout details are provided.</p>
+        </div>
+
+        <div class="mt-14 grid gap-12 lg:grid-cols-2 lg:gap-8">
+          <section aria-labelledby="institutional-plans">
+            <div class="flex items-center gap-3 border-b border-blue-100 pb-4">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-blue-50 text-electric"><i data-lucide="school" class="h-5 w-5"></i></span>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[.18em] text-electric">Institutional</p>
+                <h3 id="institutional-plans" class="serif mt-1 text-2xl font-bold text-slate-950">For schools</h3>
+              </div>
+            </div>
+            <div class="mt-5 grid gap-3 sm:grid-cols-2">
+              <article class="flex flex-col rounded-3xl border border-blue-100 bg-white p-5 transition-colors hover:border-bright sm:p-6">
+                <p class="text-xs font-semibold uppercase tracking-[.16em] text-slate-400">School plan</p>
+                <h4 class="serif mt-2 text-xl font-bold text-slate-950">School</h4>
+                <p class="mt-2 text-sm leading-6 text-slate-600">FitLink for your school community.</p>
+                <a href="https://portal.veinternational.org/buybuttons/us0110557/btn/school-plan-1/" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-electric px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#003ed5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200">
+                  Choose School <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                </a>
+              </article>
+              <article class="flex flex-col rounded-3xl border border-blue-100 bg-white p-5 transition-colors hover:border-bright sm:p-6">
+                <p class="text-xs font-semibold uppercase tracking-[.16em] text-slate-400">School + athletics plan</p>
+                <h4 class="serif mt-2 text-xl font-bold text-slate-950">School + Athletics</h4>
+                <p class="mt-2 text-sm leading-6 text-slate-600">A school plan with athletics included.</p>
+                <a href="https://portal.veinternational.org/buybuttons/us0110557/btn/school-athlete-plan-price-per-athlete-on-school-plan-2/" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-electric px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#003ed5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200">
+                  Choose School + Athletics <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                </a>
+              </article>
+            </div>
+          </section>
+
+          <section aria-labelledby="individual-plans">
+            <div class="flex items-center gap-3 border-b border-blue-100 pb-4">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-blue-50 text-electric"><i data-lucide="user-round" class="h-5 w-5"></i></span>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[.18em] text-electric">Individual</p>
+                <h3 id="individual-plans" class="serif mt-1 text-2xl font-bold text-slate-950">For you</h3>
+              </div>
+            </div>
+            <div class="mt-5 grid gap-3 sm:grid-cols-2">
+              <article class="flex flex-col rounded-3xl border border-blue-100 bg-white p-5 transition-colors hover:border-bright sm:p-6">
+                <p class="text-xs font-semibold uppercase tracking-[.16em] text-slate-400">Individual plan</p>
+                <h4 class="serif mt-2 text-xl font-bold text-slate-950">Personal</h4>
+                <p class="mt-2 text-sm leading-6 text-slate-600">FitLink for individual use.</p>
+                <a href="https://portal.veinternational.org/buybuttons/us0110557/btn/personal-plan-3/" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-electric px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#003ed5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200">
+                  Choose Personal <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                </a>
+              </article>
+              <article class="flex flex-col rounded-3xl border border-blue-100 bg-white p-5 transition-colors hover:border-bright sm:p-6">
+                <p class="text-xs font-semibold uppercase tracking-[.16em] text-slate-400">Enhanced individual plan</p>
+                <h4 class="serif mt-2 text-xl font-bold text-slate-950">Personal+</h4>
+                <p class="mt-2 text-sm leading-6 text-slate-600">An enhanced plan for individuals.</p>
+                <a href="https://portal.veinternational.org/buybuttons/us0110557/btn/personal-plus-plan-4/" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-electric px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#003ed5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200">
+                  Choose Personal+ <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                </a>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="wave-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path fill="#8fc8ff" fill-opacity=".72" d="M0 47c157 34 269 46 417 8 145-38 260-31 390 4 139 37 262 35 414-4 86-30 150-29 219-13v70H0Z"/>
+          <path fill="#4ca9f5" fill-opacity=".52" d="M0 57c158 35 281 26 420 0 149-28 247-6 378 26 140 34 272 23 416-13 82-28 155-30 226-14v56H0Z"/>
+          <path class="wave-fill" fill="#fff" d="M0 70c151 27 283 16 426-7 152-25 256 3 383 29 144 30 277 8 418-20 80-24 150-25 213-13v53H0Z"/>
+          <path d="M0 62c158 35 281 26 420 0 149-28 247-6 378 26 140 34 272 23 416-13 82-28 155-30 226-14" fill="none" stroke="#aebdce" stroke-opacity=".95" stroke-width="4"/>
+          <path d="M0 61c158 35 281 26 420 0 149-28 247-6 378 26 140 34 272 23 416-13 82-28 155-30 226-14" fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="1.25"/>
+          <path d="M0 55c158 35 281 26 420 0 149-28 247-6 378 26 140 34 272 23 416-13 82-28 155-30 226-14" fill="none" stroke="#0649f5" stroke-opacity=".98" stroke-width="5"/>
+        </svg>
+      </div>
+    </section>
+
           <path class="wave-fill" fill="#fff" d="M0 70c151 27 283 16 426-7 152-25 256 3 383 29 144 30 277 8 418-20 80-16 150-17 213-5v53H0Z"/>
           <path d="M0 62c158 35 281 26 420 0 149-28 247-6 378 26 140 34 272 23 416-13 82-20 155-22 226-6" fill="none" stroke="#aebdce" stroke-opacity=".95" stroke-width="4"/>
           <path d="M0 61c158 35 281 26 420 0 149-28 247-6 378 26 140 34 272 23 416-13 82-20 155-22 226-6" fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="1.25"/>
