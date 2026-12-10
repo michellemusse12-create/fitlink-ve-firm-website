@@ -251,14 +251,6 @@
     footer .wave-divider--top { top: 0; }
     .wave-divider--blue { color: #f2f8ff; }
     .wave-divider--blue .wave-fill { fill: currentColor; }
-    .wave-header {
-      min-height: 120px;
-      background-color: #f8fbff;
-      background-image: url("./wave-header.png");
-      background-position: top center;
-      background-repeat: no-repeat;
-      background-size: 100% 120px;
-    }
     .brand-mark { flex: none; color: var(--electric); }
     .brand-mark text { fill: currentColor; }
     .fitlink-logo { display: block; width: clamp(88px, 10vw, 112px); height: auto; max-height: 72px; object-fit: contain; }
@@ -303,10 +295,9 @@
       <image href="./scanner-body.png" x="30" y="0" width="160" height="380" preserveAspectRatio="none"/>
     </symbol>
   </svg>
-  <header class="wave-header fixed inset-x-0 top-0 z-50">
-    <nav class="mx-auto flex h-[120px] max-w-7xl items-center justify-between px-5 sm:px-8" aria-label="Main navigation">
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-slate-200/60 bg-paper/75 backdrop-blur-xl">
+    <nav class="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8" aria-label="Main navigation">
       <a href="#home" class="group flex items-center gap-2.5" aria-label="FitLink home">
-        <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#pricing">Plans</a>
         <img id="fitlink-logo-header" class="fitlink-logo transition-transform group-hover:scale-[1.02]" src="./fitlink-logo.png" alt="FitLink — Freedom to Feel" />
       </a>
 
@@ -315,6 +306,7 @@
         <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#how-it-works">How it works</a>
         <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#fit-demo">Live demo</a>
         <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#about">About</a>
+        <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#pricing">Plans</a>
         <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#contact">Contact</a>
       </div>
 
@@ -323,7 +315,6 @@
       </a>
       <button id="menu-button" class="grid h-10 w-10 place-items-center rounded-full border border-slate-200 text-slate-700 md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
         <i data-lucide="menu" class="h-5 w-5"></i>
-        <a class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50" href="#pricing">Plans</a>
       </button>
     </nav>
     <div id="mobile-menu" class="hidden border-t border-slate-200/70 bg-paper/95 px-5 py-4 backdrop-blur-xl md:hidden">
@@ -332,6 +323,7 @@
         <a class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50" href="#how-it-works">How it works</a>
         <a class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50" href="#fit-demo">Live demo</a>
         <a class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50" href="#about">About</a>
+        <a class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50" href="#pricing">Plans</a>
         <a class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50" href="#contact">Contact</a>
         <a class="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-electric px-5 py-3 text-sm font-semibold text-white" href="#fit-demo">Try the demo <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
       </div>
@@ -339,7 +331,7 @@
   </header>
 
   <main>
-    <section id="home" class="hero-glow relative isolate overflow-hidden pt-[120px]">
+    <section id="home" class="hero-glow relative isolate overflow-hidden pt-[76px]">
       <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-24 pt-6 sm:px-8 md:pb-32 lg:grid-cols-[1.02fr_.98fr] lg:gap-8">
         <div class="relative z-10 max-w-2xl">
           <h1 class="serif max-w-2xl text-[clamp(3.65rem,8vw,6.6rem)] font-bold leading-[.94] tracking-[-.055em] text-slate-950">
@@ -648,6 +640,14 @@
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
           <path fill="#8fc8ff" fill-opacity=".72" d="M0 47c157 34 269 46 417 8 145-38 260-31 390 4 139 37 262 35 414-4 86-22 150-21 219-5v70H0Z"/>
           <path fill="#4ca9f5" fill-opacity=".52" d="M0 57c158 35 281 26 420 0 149-28 247-6 378 26 140 34 272 23 416-13 82-20 155-22 226-6v56H0Z"/>
+          <path class="wave-fill" fill="#fff" d="M0 70c151 27 283 16 426-7 152-25 256 3 383 29 144 30 277 8 418-20 80-16 150-17 213-5v53H0Z"/>
+          <path d="M0 62c158 35 281 26 420 0 149-28 247-6 378 26 140 34 272 23 416-13 82-20 155-22 226-6" fill="none" stroke="#aebdce" stroke-opacity=".95" stroke-width="4"/>
+          <path d="M0 61c158 35 281 26 420 0 149-28 247-6 378 26 140 34 272 23 416-13 82-20 155-22 226-6" fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="1.25"/>
+          <path d="M0 55c158 35 281 26 420 0 149-28 247-6 378 26 140 34 272 23 416-13 82-20 155-22 226-6" fill="none" stroke="#0649f5" stroke-opacity=".98" stroke-width="5"/>
+        </svg>
+      </div>
+    </section>
+
     <section id="pricing" class="relative overflow-hidden pb-36 pt-24 sm:pb-40 sm:pt-32">
       <div class="pointer-events-none absolute -right-32 top-12 h-96 w-96 rounded-full bg-ice/30 blur-3xl"></div>
       <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
@@ -723,14 +723,6 @@
           <path d="M0 62c158 35 281 26 420 0 149-28 247-6 378 26 140 34 272 23 416-13 82-28 155-30 226-14" fill="none" stroke="#aebdce" stroke-opacity=".95" stroke-width="4"/>
           <path d="M0 61c158 35 281 26 420 0 149-28 247-6 378 26 140 34 272 23 416-13 82-28 155-30 226-14" fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="1.25"/>
           <path d="M0 55c158 35 281 26 420 0 149-28 247-6 378 26 140 34 272 23 416-13 82-28 155-30 226-14" fill="none" stroke="#0649f5" stroke-opacity=".98" stroke-width="5"/>
-        </svg>
-      </div>
-    </section>
-
-          <path class="wave-fill" fill="#fff" d="M0 70c151 27 283 16 426-7 152-25 256 3 383 29 144 30 277 8 418-20 80-16 150-17 213-5v53H0Z"/>
-          <path d="M0 62c158 35 281 26 420 0 149-28 247-6 378 26 140 34 272 23 416-13 82-20 155-22 226-6" fill="none" stroke="#aebdce" stroke-opacity=".95" stroke-width="4"/>
-          <path d="M0 61c158 35 281 26 420 0 149-28 247-6 378 26 140 34 272 23 416-13 82-20 155-22 226-6" fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="1.25"/>
-          <path d="M0 55c158 35 281 26 420 0 149-28 247-6 378 26 140 34 272 23 416-13 82-20 155-22 226-6" fill="none" stroke="#0649f5" stroke-opacity=".98" stroke-width="5"/>
         </svg>
       </div>
     </section>
