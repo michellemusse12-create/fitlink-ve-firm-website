@@ -35,6 +35,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="./i18n.js"></script>
   <style>
     :root {
       --electric: #0649F5;
@@ -296,21 +297,30 @@
     </symbol>
   </svg>
   <header class="fixed inset-x-0 top-0 z-50 border-b border-slate-200/60 bg-paper/75 backdrop-blur-xl">
-    <nav class="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8" aria-label="Main navigation">
-      <a href="#home" class="group flex items-center gap-2.5" aria-label="FitLink home">
+    <nav class="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8" aria-label="Main navigation" data-i18n-aria="nav.main">
+      <a href="#home" class="group flex items-center gap-2.5" aria-label="FitLink home" data-i18n-aria="nav.home">
         <img id="fitlink-logo-header" class="fitlink-logo transition-transform group-hover:scale-[1.02]" src="./fitlink-logo.png" alt="FitLink — Freedom to Feel" />
       </a>
 
       <div class="hidden items-center gap-9 md:flex">
-        <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#features">Features</a>
-        <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#how-it-works">How it works</a>
-        <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#fit-demo">Live demo</a>
-        <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#about">About</a>
-        <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#pricing">Plans</a>
-        <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#contact">Contact</a>
+        <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#features" data-i18n="nav.features">Features</a>
+        <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#how-it-works" data-i18n="nav.howItWorks">How it works</a>
+        <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#fit-demo" data-i18n="nav.liveDemo">Live demo</a>
+        <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#about" data-i18n="nav.about">About</a>
+        <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#pricing" data-i18n="nav.plans">Plans</a>
+        <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#contact" data-i18n="nav.contact">Contact</a>
       </div>
 
-      <a href="#fit-demo" class="hidden items-center gap-2 rounded-full bg-electric px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(0,75,251,.22)] transition hover:-translate-y-0.5 hover:bg-[#003ed5] hover:shadow-glow sm:inline-flex">
+      <div class="flex items-center gap-2">
+        <label for="language-switcher" class="sr-only" data-i18n="language.select">Select language</label>
+        <select id="language-switcher" class="h-10 rounded-full border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-electric focus:ring-4 focus:ring-blue-100" aria-label="Select language" data-i18n-aria="language.select">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="de">Deutsch</option>
+          <option value="fr">Français</option>
+        </select>
+      </div>
+      <a href="#fit-demo" class="hidden items-center gap-2 rounded-full bg-electric px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(0,75,251,.22)] transition hover:-translate-y-0.5 hover:bg-[#003ed5] hover:shadow-glow sm:inline-flex" data-i18n="nav.tryDemo">
         Try the demo <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
       </a>
       <button id="menu-button" class="grid h-10 w-10 place-items-center rounded-full border border-slate-200 text-slate-700 md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
@@ -319,13 +329,13 @@
     </nav>
     <div id="mobile-menu" class="hidden border-t border-slate-200/70 bg-paper/95 px-5 py-4 backdrop-blur-xl md:hidden">
       <div class="mx-auto flex max-w-7xl flex-col gap-1">
-        <a class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50" href="#features">Features</a>
-        <a class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50" href="#how-it-works">How it works</a>
-        <a class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50" href="#fit-demo">Live demo</a>
-        <a class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50" href="#about">About</a>
-        <a class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50" href="#pricing">Plans</a>
-        <a class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50" href="#contact">Contact</a>
-        <a class="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-electric px-5 py-3 text-sm font-semibold text-white" href="#fit-demo">Try the demo <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
+        <a class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50" href="#features" data-i18n="nav.features">Features</a>
+        <a class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50" href="#how-it-works" data-i18n="nav.howItWorks">How it works</a>
+        <a class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50" href="#fit-demo" data-i18n="nav.liveDemo">Live demo</a>
+        <a class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50" href="#about" data-i18n="nav.about">About</a>
+        <a class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50" href="#pricing" data-i18n="nav.plans">Plans</a>
+        <a class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50" href="#contact" data-i18n="nav.contact">Contact</a>
+        <a class="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-electric px-5 py-3 text-sm font-semibold text-white" href="#fit-demo" data-i18n="nav.tryDemo">Try the demo <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
       </div>
     </div>
   </header>
@@ -335,17 +345,17 @@
       <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-24 pt-6 sm:px-8 md:pb-32 lg:grid-cols-[1.02fr_.98fr] lg:gap-8">
         <div class="relative z-10 max-w-2xl">
           <h1 class="serif max-w-2xl text-[clamp(3.65rem,8vw,6.6rem)] font-bold leading-[.94] tracking-[-.055em] text-slate-950">
-            Freedom to<br /><span class="text-electric">Feel.</span>
+            <span data-i18n="hero.freedomTo">Freedom to</span><br /><span class="text-electric" data-i18n="hero.feel">Feel.</span>
           </h1>
-          <p class="mt-7 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+          <p class="mt-7 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8" data-i18n="hero.description">
             FitLink helps you find clothes, gear, and comfort essentials that suit you. Share what matters, then explore suggestions from everyday outfits to supportive shoe insoles.
           </p>
           <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a href="#fit-demo" class="inline-flex items-center justify-center gap-2 rounded-full bg-electric px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(0,75,251,.25)] transition hover:-translate-y-1 hover:bg-[#003ed5]">
-              Try the demo <i data-lucide="arrow-right" class="h-4 w-4"></i>
+              <span data-i18n="hero.tryDemo">Try the demo</span> <i data-lucide="arrow-right" class="h-4 w-4"></i>
             </a>
             <a href="#about" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-white/70">
-              Meet FitLink <i data-lucide="arrow-down" class="h-4 w-4 text-electric"></i>
+              <span data-i18n="hero.meet">Meet FitLink</span> <i data-lucide="arrow-down" class="h-4 w-4 text-electric"></i>
             </a>
           </div>
         </div>
@@ -375,11 +385,11 @@
               <svg class="hero-callout-lines" viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M550 89 580 78H770M180 302H448L571 438"/>
               </svg>
-              <span class="hero-callout right-[3%] top-[12%]">shoulder fit</span>
-              <span class="hero-callout left-[3%] top-[70%]">foot comfort</span>
+              <span class="hero-callout right-[3%] top-[12%]" data-i18n="hero.shoulderFit">shoulder fit</span>
+              <span class="hero-callout left-[3%] top-[70%]" data-i18n="hero.footComfort">foot comfort</span>
             </div>
             <div class="absolute inset-x-5 bottom-5 z-30 flex justify-center sm:inset-x-7 sm:bottom-7">
-              <a href="#how-it-works" class="inline-flex items-center justify-center gap-2 rounded-full bg-electric px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(0,75,251,.22)] transition hover:-translate-y-0.5 hover:bg-[#003ed5]">See how it works <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+              <a href="#how-it-works" class="inline-flex items-center justify-center gap-2 rounded-full bg-electric px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(0,75,251,.22)] transition hover:-translate-y-0.5 hover:bg-[#003ed5]"><span data-i18n="hero.seeHow">See how it works</span> <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
             </div>
           </div>
         </div>
@@ -400,9 +410,9 @@
       <div class="absolute -right-40 top-20 h-96 w-96 rounded-full bg-ice/35 blur-3xl"></div>
       <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div class="mx-auto max-w-2xl text-center">
-          <p class="mb-4 text-xs font-bold uppercase tracking-[.22em] text-electric">A better fit starts here</p>
-          <h2 class="serif text-4xl font-bold tracking-[-.04em] text-slate-950 sm:text-5xl">Three simple steps to <span class="text-electric">a better fit.</span></h2>
-          <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-600">Tell us what matters to you, and we’ll help you explore clothing and gear that may be a better fit.</p>
+          <p class="mb-4 text-xs font-bold uppercase tracking-[.22em] text-electric" data-i18n="features.eyebrow">A better fit starts here</p>
+          <h2 class="serif text-4xl font-bold tracking-[-.04em] text-slate-950 sm:text-5xl"><span data-i18n="features.title">Three simple steps to</span> <span class="text-electric" data-i18n="features.titleAccent">a better fit.</span></h2>
+          <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-600" data-i18n="features.description">Tell us what matters to you, and we’ll help you explore clothing and gear that may be a better fit.</p>
         </div>
 
         <div id="how-it-works" class="mt-14 grid gap-4 md:grid-cols-6 md:auto-rows-[230px]">
@@ -411,8 +421,8 @@
             <div class="relative flex h-full flex-col justify-between sm:flex-row sm:items-center">
               <div class="max-w-sm">
                 <span class="mb-5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-electric text-xs font-bold text-white">01</span>
-                <h3 class="serif text-2xl font-bold text-slate-950">Camera-guided Scan Preview</h3>
-                <p class="mt-3 text-sm leading-6 text-slate-600">A short camera preview introduces your fit profile. Demo measurements are illustrative estimates, not camera-derived.</p>
+                <h3 class="serif text-2xl font-bold text-slate-950" data-i18n="features.step1Title">Camera-guided Scan Preview</h3>
+                <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="features.step1Description">A short camera preview introduces your fit profile. Demo measurements are illustrative estimates, not camera-derived.</p>
               </div>
               <div class="relative mt-6 flex h-28 w-36 shrink-0 items-center justify-center sm:mt-0">
                 <div class="absolute h-24 w-24 rounded-full border border-bright/20"></div><div class="absolute h-16 w-16 rounded-full border border-bright/30"></div>
@@ -425,8 +435,8 @@
             <div class="absolute -right-14 -top-10 h-48 w-48 rounded-full bg-ice/50 blur-3xl"></div>
             <div class="relative flex h-full flex-col">
               <span class="mb-5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-electric">02</span>
-              <h3 class="serif text-2xl font-bold text-slate-950">Custom Preferences</h3>
-              <p class="mt-3 text-sm leading-6 text-slate-600">Share your style, fit preferences, and any comfort needs, such as sore feet.</p>
+              <h3 class="serif text-2xl font-bold text-slate-950" data-i18n="features.step2Title">Custom Preferences</h3>
+              <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="features.step2Description">Share your style, fit preferences, and any comfort needs, such as sore feet.</p>
               <div class="mt-auto space-y-2.5 pt-7">
                 <div class="flex items-center gap-2 rounded-xl border border-blue-100/80 bg-blue-50/50 px-3 py-2.5 text-xs font-medium text-slate-700"><i data-lucide="heart-pulse" class="h-4 w-4 text-electric"></i> Comfort comes first</div>
                 <div class="flex items-center gap-2 rounded-xl border border-blue-100/80 bg-blue-50/50 px-3 py-2.5 text-xs font-medium text-slate-700"><i data-lucide="sliders-horizontal" class="h-4 w-4 text-electric"></i> Your style, your call</div>
@@ -439,8 +449,8 @@
             <div class="relative flex h-full flex-col justify-between sm:flex-row sm:items-center">
               <div class="max-w-sm">
                 <span class="mb-5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-electric">03</span>
-                <h3 class="serif text-2xl font-bold text-slate-950">Clothing &amp; Gear Suggestions</h3>
-                <p class="mt-3 text-sm leading-6 text-slate-600">See clothing and gear suggestions based on what you shared, including supportive insoles if you mention sore feet.</p>
+                <h3 class="serif text-2xl font-bold text-slate-950" data-i18n="features.step3Title">Clothing &amp; Gear Suggestions</h3>
+                <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="features.step3Description">See clothing and gear suggestions based on what you shared, including supportive insoles if you mention sore feet.</p>
               </div>
               <div class="mt-6 flex items-center gap-2 sm:mt-0">
                 <div class="grid h-16 w-16 place-items-center rounded-2xl border border-white bg-white/80 text-electric shadow-sm"><i data-lucide="shirt" class="h-7 w-7"></i></div>
@@ -467,9 +477,9 @@
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-white/50"></div>
       <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div class="mx-auto max-w-3xl text-center">
-          <p class="mb-4 text-xs font-bold uppercase tracking-[.22em] text-electric">Give the demo a try</p>
-          <h2 class="serif text-4xl font-bold tracking-[-.04em] text-slate-950 sm:text-5xl">See how FitLink <span class="text-electric">finds your fit.</span></h2>
-          <p class="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600">Try the camera-guided scan preview, then explore sample clothing recommendations matched to your fit profile.</p>
+          <p class="mb-4 text-xs font-bold uppercase tracking-[.22em] text-electric" data-i18n="demo.eyebrow">Give the demo a try</p>
+          <h2 class="serif text-4xl font-bold tracking-[-.04em] text-slate-950 sm:text-5xl"><span data-i18n="demo.title">See how FitLink</span> <span class="text-electric" data-i18n="demo.titleAccent">finds your fit.</span></h2>
+          <p class="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600" data-i18n="demo.description">Try the camera-guided scan preview, then explore sample clothing recommendations matched to your fit profile.</p>
         </div>
 
         <div id="demo-scanner" class="glass mt-12 grid overflow-hidden rounded-[2rem] border border-blue-200/80 shadow-[0_28px_90px_rgba(0,75,251,.11)] lg:grid-cols-[1.05fr_.95fr]">
@@ -477,55 +487,55 @@
             <div class="mb-8 flex items-center justify-between gap-4">
               <div>
                 <p class="text-xs font-bold uppercase tracking-[.18em] text-electric">01 / Your profile</p>
-                <h3 class="serif mt-2 text-2xl font-bold text-slate-950">Start with your fit.</h3>
+                <h3 class="serif mt-2 text-2xl font-bold text-slate-950" data-i18n="demo.startTitle">Start with your fit.</h3>
               </div>
               <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-blue-50 text-electric"><i data-lucide="scan-face" class="h-6 w-6"></i></span>
             </div>
 
             <fieldset>
-              <legend class="text-sm font-semibold text-slate-800">Discomfort / support needs</legend>
-              <p class="mt-1 text-xs leading-5 text-slate-500">Choose any that apply. These examples aren’t medical advice.</p>
+              <legend class="text-sm font-semibold text-slate-800" data-i18n="demo.supportLegend">Discomfort / support needs</legend>
+              <p class="mt-1 text-xs leading-5 text-slate-500" data-i18n="demo.supportHelp">Choose any that apply. These examples aren’t medical advice.</p>
               <div class="mt-3 grid gap-2.5">
                 <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-blue-100 bg-white/70 p-3.5 text-sm text-slate-700 transition hover:border-sky hover:bg-white">
                   <input class="mt-0.5 h-4 w-4 accent-[#004BFB]" type="checkbox" name="support" value="foot-arch" />
-                  <span>Foot arch pain / sore school shoes</span>
+                  <span data-i18n="demo.footArch">Foot arch pain / sore school shoes</span>
                 </label>
                 <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-blue-100 bg-white/70 p-3.5 text-sm text-slate-700 transition hover:border-sky hover:bg-white">
                   <input class="mt-0.5 h-4 w-4 accent-[#004BFB]" type="checkbox" name="support" value="lower-back" />
-                  <span>Lower back strain</span>
+                  <span data-i18n="demo.lowerBack">Lower back strain</span>
                 </label>
                 <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-blue-100 bg-white/70 p-3.5 text-sm text-slate-700 transition hover:border-sky hover:bg-white">
                   <input class="mt-0.5 h-4 w-4 accent-[#004BFB]" type="checkbox" name="support" value="knee-pressure" />
-                  <span>Knee pressure</span>
+                  <span data-i18n="demo.kneePressure">Knee pressure</span>
                 </label>
                 <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-blue-100 bg-white/70 p-3.5 text-sm text-slate-700 transition hover:border-sky hover:bg-white">
                   <input class="mt-0.5 h-4 w-4 accent-[#004BFB]" type="checkbox" name="support" value="general-fit" checked />
-                  <span>None / Just general fit</span>
+                  <span data-i18n="demo.generalFit">None / Just general fit</span>
                 </label>
               </div>
             </fieldset>
 
             <div class="mt-6 grid gap-5 sm:grid-cols-2">
               <label class="block text-sm font-semibold text-slate-800" for="fit-style">
-                Fit preference style
+                <span data-i18n="demo.fitStyle">Fit preference style</span>
                 <select id="fit-style" name="style" class="mt-2.5 w-full rounded-xl border border-blue-200 bg-white/80 px-3.5 py-3 text-sm font-medium text-slate-700 outline-none transition focus:border-electric focus:ring-4 focus:ring-blue-100">
-                  <option value="true-to-size">True to Size</option>
-                  <option value="oversized">Oversized Streetwear (+1 size)</option>
-                  <option value="athletic">Athletic / Fitted</option>
+                  <option value="true-to-size" data-i18n="demo.trueToSize">True to Size</option>
+                  <option value="oversized" data-i18n="demo.oversized">Oversized Streetwear (+1 size)</option>
+                  <option value="athletic" data-i18n="demo.athletic">Athletic / Fitted</option>
                 </select>
               </label>
               <label class="block text-sm font-semibold text-slate-800" for="fit-profile">
-                Gender / profile
+                <span data-i18n="demo.profile">Gender / profile</span>
                 <select id="fit-profile" name="profile" class="mt-2.5 w-full rounded-xl border border-blue-200 bg-white/80 px-3.5 py-3 text-sm font-medium text-slate-700 outline-none transition focus:border-electric focus:ring-4 focus:ring-blue-100">
-                  <option value="Unisex sizing">Unisex sizing</option>
-                  <option value="Women's sizing">Women's sizing</option>
-                  <option value="Men's sizing">Men's sizing</option>
+                  <option value="Unisex sizing" data-i18n="demo.unisex">Unisex sizing</option>
+                  <option value="Women's sizing" data-i18n="demo.womens">Women's sizing</option>
+                  <option value="Men's sizing" data-i18n="demo.mens">Men's sizing</option>
                 </select>
               </label>
             </div>
 
             <label class="mt-6 block text-sm font-semibold text-slate-800" for="fit-height">
-              Height for your demo fit profile
+              <span data-i18n="demo.height">Height for your demo fit profile</span>
               <span class="relative mt-2.5 block">
                 <input id="fit-height" name="height" type="number" min="120" max="220" step="1" value="170" required class="w-full rounded-xl border border-blue-200 bg-white px-3.5 py-3 pr-14 text-sm font-medium text-slate-700 outline-none transition focus:border-electric focus:ring-4 focus:ring-blue-100" />
                 <span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm font-medium text-slate-400">cm</span>
@@ -533,14 +543,14 @@
             </label>
 
             <button id="run-scan" type="submit" class="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-electric px-5 py-4 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(0,75,251,.22)] transition hover:-translate-y-0.5 hover:bg-[#003ed5] disabled:cursor-wait disabled:opacity-70">
-              <i data-lucide="scan-line" class="h-4 w-4"></i><span>Start Body Scan</span>
+              <i data-lucide="scan-line" class="h-4 w-4"></i><span data-i18n="demo.startScan">Start Body Scan</span>
             </button>
-            <p class="mt-3 text-center text-xs leading-5 text-slate-500">Your camera is optional and stays on this device. The 3-second scan is a visual demo; fit measurements are illustrative estimates, not camera-derived.</p>
+            <p class="mt-3 text-center text-xs leading-5 text-slate-500" data-i18n="demo.cameraHelp">Your camera is optional and stays on this device. The 3-second scan is a visual demo; fit measurements are illustrative estimates, not camera-derived.</p>
           </form>
 
           <div class="border-t border-blue-100/80 bg-white/35 p-5 sm:p-8 lg:border-l lg:border-t-0 lg:p-9">
             <div class="mb-4 flex items-center justify-between">
-              <div><p class="text-xs font-bold uppercase tracking-[.18em] text-electric">02 / Scan preview</p><p class="mt-1 text-sm font-semibold text-slate-800">Camera viewfinder</p></div>
+              <div><p class="text-xs font-bold uppercase tracking-[.18em] text-electric">02 / <span data-i18n="demo.scanPreview">Scan preview</span></p><p class="mt-1 text-sm font-semibold text-slate-800" data-i18n="demo.cameraView">Camera viewfinder</p></div>
               <span id="camera-mode" class="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-white/90 px-2.5 py-1.5 text-[10px] font-semibold text-slate-600"><span class="h-1.5 w-1.5 rounded-full bg-sky"></span> READY</span>
             </div>
             <div id="demo-viewfinder" class="demo-viewfinder relative flex min-h-[350px] items-center justify-center overflow-hidden rounded-[1.5rem] sm:min-h-[420px]">
@@ -558,13 +568,13 @@
               <div id="scan-success" class="absolute inset-0 z-10 hidden items-center justify-center bg-white/85 p-6 text-center backdrop-blur-sm" aria-live="polite">
                 <div>
                   <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-blue-50 text-electric ring-1 ring-blue-200"><i data-lucide="check" class="h-7 w-7"></i></span>
-                  <p class="mt-4 text-lg font-semibold text-slate-900">Scan preview complete</p>
-                  <p class="mt-1 text-sm text-slate-600">Your sample fit profile is ready.</p>
+                  <p class="mt-4 text-lg font-semibold text-slate-900" data-i18n="demo.scanComplete">Scan preview complete</p>
+                  <p class="mt-1 text-sm text-slate-600" data-i18n="demo.fitReady">Your sample fit profile is ready.</p>
                 </div>
               </div>
               <div class="absolute inset-x-5 bottom-5 z-10 rounded-xl border border-white/80 bg-white/90 px-4 py-3 text-center shadow-sm backdrop-blur">
-                <p id="scan-status" class="text-sm font-semibold text-slate-800" role="status" aria-live="polite">Ready when you are</p>
-                <p id="camera-caption" class="mt-1 text-[10px] font-semibold uppercase tracking-[.14em] text-slate-500">Camera preview begins when you scan</p>
+                <p id="scan-status" class="text-sm font-semibold text-slate-800" role="status" aria-live="polite" data-i18n="demo.readyStatus">Ready when you are</p>
+                <p id="camera-caption" class="mt-1 text-[10px] font-semibold uppercase tracking-[.14em] text-slate-500" data-i18n="demo.cameraOff">Camera preview begins when you scan</p>
               </div>
             </div>
             <p class="mt-3 text-xs leading-5 text-slate-500">Allow camera access to preview the scan. If you skip or deny it, an animated sample silhouette will run instead.</p>
@@ -574,20 +584,20 @@
         <div id="demo-results" class="glass mt-12 hidden rounded-[2rem] border border-blue-200/80 p-6 shadow-[0_28px_90px_rgba(0,75,251,.11)] sm:p-9 lg:p-10" aria-live="polite">
           <div class="flex flex-col justify-between gap-5 border-b border-blue-100/80 pb-7 sm:flex-row sm:items-center">
             <div>
-              <span class="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-electric"><i data-lucide="circle-check" class="h-4 w-4"></i> YOUR FIT PROFILE</span>
+              <span class="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-electric"><i data-lucide="circle-check" class="h-4 w-4"></i> <span data-i18n="demo.fitProfile">YOUR FIT PROFILE</span></span>
               <h3 class="serif mt-4 text-3xl font-bold text-slate-950 sm:text-4xl">Freedom to <span class="text-electric">feel.</span></h3>
-              <p class="mt-2 text-sm leading-6 text-slate-500">Illustrative estimates from your height input, not measurements taken by the camera.</p>
+              <p class="mt-2 text-sm leading-6 text-slate-500" data-i18n="demo.illustrative">Illustrative estimates from your height input, not measurements taken by the camera.</p>
             </div>
-            <button id="rescan-button" type="button" class="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full border border-blue-200 bg-white px-4 py-2.5 text-sm font-semibold text-electric transition hover:bg-blue-50 sm:self-center"><i data-lucide="rotate-ccw" class="h-4 w-4"></i> Scan again</button>
+            <button id="rescan-button" type="button" class="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full border border-blue-200 bg-white px-4 py-2.5 text-sm font-semibold text-electric transition hover:bg-blue-50 sm:self-center"><i data-lucide="rotate-ccw" class="h-4 w-4"></i> <span data-i18n="demo.rescan">Scan again</span></button>
           </div>
           <div id="measurement-results" class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
           <p id="fit-priority" class="mt-4 rounded-xl bg-blue-50/80 px-4 py-3 text-sm text-slate-600"></p>
           <div class="mt-10 flex flex-col gap-1">
-            <p class="text-xs font-bold uppercase tracking-[.18em] text-electric">FITLINK DEMO CATALOG</p>
-            <h4 class="serif text-2xl font-bold text-slate-950">Recommended for your profile</h4>
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-electric" data-i18n="demo.catalog">FITLINK DEMO CATALOG</p>
+            <h4 class="serif text-2xl font-bold text-slate-950" data-i18n="demo.recommended">Recommended for your profile</h4>
           </div>
           <div id="recommendation-grid" class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"></div>
-          <p class="mt-5 text-xs leading-5 text-slate-400">Sample catalog items and fit scores are for demonstration only. Sizing varies by brand; check the garment’s size chart before buying. Nothing is saved or sent anywhere.</p>
+          <p class="mt-5 text-xs leading-5 text-slate-400" data-i18n="demo.sampleNote">Sample catalog items and fit scores are for demonstration only. Sizing varies by brand; check the garment’s size chart before buying. Nothing is saved or sent anywhere.</p>
         </div>
       </div>
       <div class="wave-divider wave-divider--blue" aria-hidden="true">
@@ -652,9 +662,9 @@
       <div class="pointer-events-none absolute -right-32 top-12 h-96 w-96 rounded-full bg-ice/30 blur-3xl"></div>
       <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div class="mx-auto max-w-2xl text-center">
-          <p class="mb-4 text-xs font-bold uppercase tracking-[.22em] text-electric">FitLink plans</p>
-          <h2 class="serif text-4xl font-bold tracking-[-.04em] text-slate-950 sm:text-5xl">The right plan for <span class="text-electric">your fit.</span></h2>
-          <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-600">Choose a plan to continue to its Virtual Enterprise purchase page, where current pricing and checkout details are provided.</p>
+          <p class="mb-4 text-xs font-bold uppercase tracking-[.22em] text-electric" data-i18n="pricing.eyebrow">FitLink plans</p>
+          <h2 class="serif text-4xl font-bold tracking-[-.04em] text-slate-950 sm:text-5xl"><span data-i18n="pricing.title">The right plan for</span> <span class="text-electric" data-i18n="pricing.titleAccent">your fit.</span></h2>
+          <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-600" data-i18n="pricing.description">Choose a plan to continue to its Virtual Enterprise purchase page, where current pricing and checkout details are provided.</p>
         </div>
 
         <div class="mt-14 grid gap-12 lg:grid-cols-2 lg:gap-8">
@@ -662,25 +672,25 @@
             <div class="flex items-center gap-3 border-b border-blue-100 pb-4">
               <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-blue-50 text-electric"><i data-lucide="school" class="h-5 w-5"></i></span>
               <div>
-                <p class="text-xs font-bold uppercase tracking-[.18em] text-electric">Institutional</p>
-                <h3 id="institutional-plans" class="serif mt-1 text-2xl font-bold text-slate-950">For schools</h3>
+                <p class="text-xs font-bold uppercase tracking-[.18em] text-electric" data-i18n="pricing.institutional">Institutional</p>
+                <h3 id="institutional-plans" class="serif mt-1 text-2xl font-bold text-slate-950" data-i18n="pricing.forSchools">For schools</h3>
               </div>
             </div>
             <div class="mt-5 grid gap-3 sm:grid-cols-2">
               <article class="flex flex-col rounded-3xl border border-blue-100 bg-white p-5 transition-colors hover:border-bright sm:p-6">
-                <p class="text-xs font-semibold uppercase tracking-[.16em] text-slate-400">School plan</p>
+                <p class="text-xs font-semibold uppercase tracking-[.16em] text-slate-400" data-i18n="pricing.schoolPlan">School plan</p>
                 <h4 class="serif mt-2 text-xl font-bold text-slate-950">School</h4>
-                <p class="mt-2 text-sm leading-6 text-slate-600">FitLink for your school community.</p>
+                <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="pricing.schoolDescription">FitLink for your school community.</p>
                 <a href="https://portal.veinternational.org/buybuttons/us0110557/btn/school-plan-1/" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-electric px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#003ed5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200">
-                  Choose School <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                  <span data-i18n="pricing.chooseSchool">Choose School</span> <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
                 </a>
               </article>
               <article class="flex flex-col rounded-3xl border border-blue-100 bg-white p-5 transition-colors hover:border-bright sm:p-6">
-                <p class="text-xs font-semibold uppercase tracking-[.16em] text-slate-400">School + athletics plan</p>
+                <p class="text-xs font-semibold uppercase tracking-[.16em] text-slate-400" data-i18n="pricing.athleticsPlan">School + athletics plan</p>
                 <h4 class="serif mt-2 text-xl font-bold text-slate-950">School + Athletics</h4>
-                <p class="mt-2 text-sm leading-6 text-slate-600">A school plan with athletics included.</p>
+                <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="pricing.athleticsDescription">A school plan with athletics included.</p>
                 <a href="https://portal.veinternational.org/buybuttons/us0110557/btn/school-athlete-plan-price-per-athlete-on-school-plan-2/" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-electric px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#003ed5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200">
-                  Choose School + Athletics <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                  <span data-i18n="pricing.chooseAthletics">Choose School + Athletics</span> <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
                 </a>
               </article>
             </div>
@@ -690,25 +700,25 @@
             <div class="flex items-center gap-3 border-b border-blue-100 pb-4">
               <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-blue-50 text-electric"><i data-lucide="user-round" class="h-5 w-5"></i></span>
               <div>
-                <p class="text-xs font-bold uppercase tracking-[.18em] text-electric">Individual</p>
-                <h3 id="individual-plans" class="serif mt-1 text-2xl font-bold text-slate-950">For you</h3>
+                <p class="text-xs font-bold uppercase tracking-[.18em] text-electric" data-i18n="pricing.individual">Individual</p>
+                <h3 id="individual-plans" class="serif mt-1 text-2xl font-bold text-slate-950" data-i18n="pricing.forYou">For you</h3>
               </div>
             </div>
             <div class="mt-5 grid gap-3 sm:grid-cols-2">
               <article class="flex flex-col rounded-3xl border border-blue-100 bg-white p-5 transition-colors hover:border-bright sm:p-6">
-                <p class="text-xs font-semibold uppercase tracking-[.16em] text-slate-400">Individual plan</p>
+                <p class="text-xs font-semibold uppercase tracking-[.16em] text-slate-400" data-i18n="pricing.individualPlan">Individual plan</p>
                 <h4 class="serif mt-2 text-xl font-bold text-slate-950">Personal</h4>
-                <p class="mt-2 text-sm leading-6 text-slate-600">FitLink for individual use.</p>
+                <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="pricing.personalDescription">FitLink for individual use.</p>
                 <a href="https://portal.veinternational.org/buybuttons/us0110557/btn/personal-plan-3/" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-electric px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#003ed5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200">
-                  Choose Personal <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                  <span data-i18n="pricing.choosePersonal">Choose Personal</span> <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
                 </a>
               </article>
               <article class="flex flex-col rounded-3xl border border-blue-100 bg-white p-5 transition-colors hover:border-bright sm:p-6">
-                <p class="text-xs font-semibold uppercase tracking-[.16em] text-slate-400">Enhanced individual plan</p>
+                <p class="text-xs font-semibold uppercase tracking-[.16em] text-slate-400" data-i18n="pricing.enhancedPlan">Enhanced individual plan</p>
                 <h4 class="serif mt-2 text-xl font-bold text-slate-950">Personal+</h4>
-                <p class="mt-2 text-sm leading-6 text-slate-600">An enhanced plan for individuals.</p>
+                <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="pricing.personalPlusDescription">An enhanced plan for individuals.</p>
                 <a href="https://portal.veinternational.org/buybuttons/us0110557/btn/personal-plus-plan-4/" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-electric px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#003ed5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200">
-                  Choose Personal+ <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                  <span data-i18n="pricing.choosePersonalPlus">Choose Personal+</span> <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
                 </a>
               </article>
             </div>
@@ -732,10 +742,10 @@
         <div class="relative overflow-hidden rounded-[2rem] bg-electric px-7 py-12 text-center text-white shadow-[0_24px_70px_rgba(0,75,251,.22)] sm:px-12 sm:py-16">
           <div class="absolute inset-0 opacity-40" style="background:radial-gradient(ellipse at 15% 0%,#74BFFD,transparent 42%),radial-gradient(ellipse at 90% 100%,#2289FD,transparent 42%)"></div>
           <div class="relative mx-auto max-w-2xl">
-            <p class="text-xs font-bold uppercase tracking-[.22em] text-white/70">Let’s find a better fit</p>
-            <h2 class="serif mt-4 text-4xl font-bold tracking-[-.04em] sm:text-5xl">Want to know more?</h2>
-            <p class="mx-auto mt-4 max-w-lg text-sm leading-7 text-white/75 sm:text-base">Have a question or want to learn more? We’d be happy to hear from you.</p>
-            <a href="#contact" class="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-electric transition hover:-translate-y-0.5 hover:bg-blue-50">Say hello <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
+            <p class="text-xs font-bold uppercase tracking-[.22em] text-white/70" data-i18n="cta.eyebrow">Let’s find a better fit</p>
+            <h2 class="serif mt-4 text-4xl font-bold tracking-[-.04em] sm:text-5xl" data-i18n="cta.title">Want to know more?</h2>
+            <p class="mx-auto mt-4 max-w-lg text-sm leading-7 text-white/75 sm:text-base" data-i18n="cta.description">Have a question or want to learn more? We’d be happy to hear from you.</p>
+            <a href="#contact" class="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-electric transition hover:-translate-y-0.5 hover:bg-blue-50"><span data-i18n="cta.sayHello">Say hello</span> <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
           </div>
         </div>
       </div>
@@ -758,22 +768,22 @@
         <a href="#home" class="inline-flex items-center gap-2.5" aria-label="FitLink home">
           <img id="fitlink-logo-footer" class="fitlink-logo fitlink-logo-footer" src="./fitlink-logo.png" alt="FitLink — Freedom to Feel" />
         </a>
-        <p class="mt-4 max-w-xs text-sm leading-6 text-slate-500">Freedom to feel. Clothes and gear that feel more like you.</p>
+        <p class="mt-4 max-w-xs text-sm leading-6 text-slate-500" data-i18n="footer.description">Freedom to feel. Clothes and gear that feel more like you.</p>
       </div>
       <div>
-        <h2 class="serif text-xl font-bold text-slate-950">Let’s connect.</h2>
+        <h2 class="serif text-xl font-bold text-slate-950" data-i18n="footer.connect">Let’s connect.</h2>
         <div class="mt-5 grid gap-5 sm:grid-cols-2">
           <a href="tel:+17184412100" class="group flex items-start gap-3 text-sm text-slate-600 transition hover:text-electric">
             <span class="contact-icon grid h-10 w-10 shrink-0 place-items-center"><i data-lucide="phone" class="h-4 w-4"></i></span>
-            <span><span class="block text-xs font-medium text-slate-400">Phone</span><span class="mt-1 block font-semibold">718-441-2100</span></span>
+            <span><span class="block text-xs font-medium text-slate-400" data-i18n="footer.phone">Phone</span><span class="mt-1 block font-semibold">718-441-2100</span></span>
           </a>
           <a href="mailto:FitLink.NY@gmail.com" class="group flex items-start gap-3 text-sm text-slate-600 transition hover:text-electric">
             <span class="contact-icon grid h-10 w-10 shrink-0 place-items-center"><i data-lucide="mail" class="h-4 w-4"></i></span>
-            <span><span class="block text-xs font-medium text-slate-400">Email</span><span class="mt-1 block font-semibold">FitLink.NY@gmail.com</span></span>
+            <span><span class="block text-xs font-medium text-slate-400" data-i18n="footer.email">Email</span><span class="mt-1 block font-semibold">FitLink.NY@gmail.com</span></span>
           </a>
           <div class="flex items-start gap-3 text-sm text-slate-600 sm:col-span-2">
             <span class="contact-icon grid h-10 w-10 shrink-0 place-items-center"><i data-lucide="map-pin" class="h-4 w-4"></i></span>
-            <span><span class="block text-xs font-medium text-slate-400">Address</span><span class="mt-1 block font-semibold">83-53 Manton Street, Briarwood, Queens, NY 11435</span></span>
+            <span><span class="block text-xs font-medium text-slate-400" data-i18n="footer.address">Address</span><span class="mt-1 block font-semibold">83-53 Manton Street, Briarwood, Queens, NY 11435</span></span>
           </div>
         </div>
       </div>
@@ -907,10 +917,10 @@
     };
 
     const catalog = [
-      { name: "Everyday Crew Tee", category: "CLASSIC COTTON", kind: "tee", color: "#1761df", tone: "#dfedff", chart: "tops", cut: "true-to-size", price: "$28", description: "A soft cotton crew with an easy, everyday shape." },
-      { name: "Relaxed Weekend Tee", category: "RELAXED FIT", kind: "tee", color: "#58a4ed", tone: "#eaf5ff", chart: "tops", cut: "oversized", price: "$32", description: "A roomier tee with a little extra ease through the body." },
-      { name: "Everyday Fleece Hoodie", category: "MIDWEIGHT LAYER", kind: "hoodie", color: "#3158b8", tone: "#e5ebfa", chart: "tops", cut: "oversized", price: "$58", description: "A comfortable fleece layer for cool mornings and late nights." },
-      { name: "Move Easy Joggers", category: "SOFT STRETCH", kind: "joggers", color: "#183f82", tone: "#e2efff", chart: "bottoms", cut: "athletic", price: "$46", description: "A tapered pull-on pair made for easy everyday movement." }
+      { name: "Everyday Crew Tee", categoryKey: "catalog.classicCotton", kind: "tee", color: "#1761df", tone: "#dfedff", chart: "tops", cut: "true-to-size", price: "$28 USD", descriptionKey: "catalog.everydayTeeDescription" },
+      { name: "Relaxed Weekend Tee", categoryKey: "catalog.relaxedFit", kind: "tee", color: "#58a4ed", tone: "#eaf5ff", chart: "tops", cut: "oversized", price: "$32 USD", descriptionKey: "catalog.relaxedTeeDescription" },
+      { name: "Everyday Fleece Hoodie", categoryKey: "catalog.midweightLayer", kind: "hoodie", color: "#3158b8", tone: "#e5ebfa", chart: "tops", cut: "oversized", price: "$58 USD", descriptionKey: "catalog.hoodieDescription" },
+      { name: "Move Easy Joggers", categoryKey: "catalog.softStretch", kind: "joggers", color: "#183f82", tone: "#e2efff", chart: "bottoms", cut: "athletic", price: "$46 USD", descriptionKey: "catalog.joggersDescription" }
     ];
 
     const garmentShapes = {
@@ -997,10 +1007,10 @@
 
     function renderMeasurements(measurements) {
       const labels = [
-        ["Chest", measurements.chest],
-        ["Waist", measurements.waist],
-        ["Hips", measurements.hips],
-        ["Inseam", measurements.inseam]
+        [I18n.t("demo.chest"), measurements.chest],
+        [I18n.t("demo.waist"), measurements.waist],
+        [I18n.t("demo.hips"), measurements.hips],
+        [I18n.t("demo.inseam"), measurements.inseam]
       ];
       const container = document.getElementById("measurement-results");
       container.replaceChildren(...labels.map(([label, value]) => {
@@ -1037,22 +1047,22 @@
         meta.className = "flex items-center justify-between gap-2";
         const category = document.createElement("span");
         category.className = "text-[10px] font-bold tracking-[.1em] text-slate-500";
-        category.textContent = product.category;
+        category.textContent = I18n.t(product.categoryKey);
         const score = document.createElement("span");
         score.className = "product-match shrink-0 px-2.5 py-1 text-[10px] font-bold";
-        score.textContent = `${match.score}% BEST FIT`;
+        score.textContent = `${match.score}% ${I18n.t("demo.bestFit")}`;
         meta.append(category, score);
         const name = document.createElement("h5");
         name.className = "mt-3 text-base font-bold text-slate-900";
         name.textContent = product.name;
         const description = document.createElement("p");
         description.className = "mt-1 min-h-10 text-sm leading-5 text-slate-600";
-        description.textContent = product.description;
+        description.textContent = I18n.t(product.descriptionKey);
         const fit = document.createElement("div");
         fit.className = "mt-4 flex items-center justify-between border-t border-blue-50 pt-3";
         const size = document.createElement("span");
         size.className = "text-sm font-semibold text-electric";
-        size.textContent = `Suggested size ${match.size}`;
+        size.textContent = `${I18n.t("demo.suggestedSize")} ${match.size}`;
         const price = document.createElement("span");
         price.className = "text-sm font-semibold text-slate-800";
         price.textContent = product.price;
@@ -1069,8 +1079,8 @@
       renderRecommendations(measurements, profile.fitStyle);
       const priorities = profile.supportOptions.length
         ? profile.supportOptions.map((option) => option.parentElement.querySelector("span").textContent.trim()).join(", ")
-        : "Everyday comfort and your chosen fit preference";
-      document.getElementById("fit-priority").textContent = `Fit priorities: ${priorities} · ${profile.profile} · ${profile.fitStyleLabel}`;
+        : I18n.t("demo.everydayComfort");
+      document.getElementById("fit-priority").textContent = `${I18n.t("demo.fitPriorities")}: ${priorities} · ${profile.profile} · ${profile.fitStyleLabel}`;
       scanSuccess.classList.remove("hidden");
       scanSuccess.classList.add("flex");
       resultsView.classList.remove("hidden");
@@ -1089,6 +1099,16 @@
           generalFitOption.checked = false;
         }
       });
+    });
+
+    window.addEventListener("fitlink-language-changed", () => {
+      if (!resultsView.classList.contains("hidden")) {
+        const height = Number(document.getElementById("fit-height").value);
+        const fitStyle = document.getElementById("fit-style").value;
+        const measurements = getMeasurements(height);
+        renderMeasurements(measurements);
+        renderRecommendations(measurements, fitStyle);
+      }
     });
 
     fitForm.addEventListener("submit", async (event) => {
