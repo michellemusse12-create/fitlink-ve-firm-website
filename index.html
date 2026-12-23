@@ -291,13 +291,13 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
-    /* Preview override: square all interactive button treatments. */
+    /* Preview override: slightly round all interactive button treatments. */
     button,
     input[type="button"],
     input[type="submit"],
     [role="button"],
     a[class*="rounded"] {
-      border-radius: 0 !important;
+      border-radius: 6px !important;
     }
   </style>
 </head>
