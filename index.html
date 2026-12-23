@@ -290,7 +290,8 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .feature-section-title { opacity: 1; transform: none; }
+      .feature-section-title,
+      .section-float-title { opacity: 1; transform: none; }
     }
     /* Preview override: slightly round all interactive button treatments. */
     button,
@@ -320,12 +321,14 @@
         0 24px 60px rgba(6, 73, 245, .20),
         0 8px 22px rgba(13, 61, 143, .12);
     }
-    .feature-section-title {
+    .feature-section-title,
+    .section-float-title {
       opacity: 0;
       transform: translateY(-28px);
       transition: opacity .75s ease, transform .75s cubic-bezier(.22,.61,.36,1);
     }
-    .feature-section-title.is-in-view {
+    .feature-section-title.is-in-view,
+    .section-float-title.is-in-view {
       opacity: 1;
       transform: translateY(0);
     }
@@ -577,7 +580,7 @@
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-white/50"></div>
       <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div class="mx-auto max-w-3xl text-center">
-          <h2 class="serif text-4xl font-bold tracking-[-.04em] text-slate-950 sm:text-5xl"><span data-i18n="demo.title">See how FitLink</span> <span class="text-electric" data-i18n="demo.titleAccent">finds your fit.</span></h2>
+          <h2 class="section-float-title serif text-5xl font-bold tracking-[-.04em] text-slate-950 sm:text-6xl"><span data-i18n="demo.title">See how FitLink</span> <span class="text-electric" data-i18n="demo.titleAccent">finds your fit.</span></h2>
           <p class="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600" data-i18n="demo.description">Try the camera-guided scan preview, then explore sample clothing recommendations matched to your fit profile.</p>
         </div>
 
@@ -732,7 +735,7 @@
           </div>
         </div>
         <div class="max-w-xl">
-          <h2 class="serif text-4xl font-bold leading-[1.08] tracking-[-.04em] text-slate-950 sm:text-5xl"><span data-i18n="about.title">Finding clothes that fit shouldn’t feel like</span> <span class="text-electric" data-i18n="about.titleAccent">a guessing game.</span></h2>
+          <h2 class="section-float-title serif text-5xl font-bold leading-[1.08] tracking-[-.04em] text-slate-950 sm:text-6xl"><span data-i18n="about.title">Finding clothes that fit shouldn’t feel like</span> <span class="text-electric" data-i18n="about.titleAccent">a guessing game.</span></h2>
           <p class="mt-6 text-base leading-8 text-slate-600" data-i18n="about.paragraph1">We’re FitLink, a Virtual Enterprises firm working on a simpler way to find clothing and gear. Our idea is straightforward: combine a camera-guided scan preview, your style preferences, and comfort needs to help narrow down the options.</p>
           <p class="mt-4 text-base leading-8 text-slate-600" data-i18n="about.paragraph2">Maybe you’re looking for everyday clothes, sports gear, or insoles for sore feet. FitLink is designed to help you make a more informed choice, instead of guessing from a size label alone.</p>
           <a href="#contact" class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-electric transition hover:gap-3"><span data-i18n="about.getInTouch">Get in touch</span> <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
@@ -754,7 +757,7 @@
       <div class="pointer-events-none absolute -right-32 top-12 h-96 w-96 rounded-full bg-ice/30 blur-3xl"></div>
       <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div class="mx-auto max-w-2xl text-center">
-          <h2 class="serif text-4xl font-bold tracking-[-.04em] text-slate-950 sm:text-5xl"><span data-i18n="pricing.title">The right plan for</span> <span class="text-electric" data-i18n="pricing.titleAccent">your fit.</span></h2>
+          <h2 class="section-float-title serif text-5xl font-bold tracking-[-.04em] text-slate-950 sm:text-6xl"><span data-i18n="pricing.title">The right plan for</span> <span class="text-electric" data-i18n="pricing.titleAccent">your fit.</span></h2>
           <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-600" data-i18n="pricing.description">Choose a plan to continue to its Virtual Enterprise purchase page, where current pricing and checkout details are provided.</p>
         </div>
 
@@ -831,7 +834,7 @@
         <div class="relative overflow-hidden rounded-[2rem] bg-electric px-7 py-12 text-center text-white shadow-[0_24px_70px_rgba(0,75,251,.22)] sm:px-12 sm:py-16">
           <div class="absolute inset-0 opacity-40" style="background:radial-gradient(ellipse at 15% 0%,#74BFFD,transparent 42%),radial-gradient(ellipse at 90% 100%,#2289FD,transparent 42%)"></div>
           <div class="relative mx-auto max-w-2xl">
-            <h2 class="serif mt-4 text-4xl font-bold tracking-[-.04em] sm:text-5xl" data-i18n="cta.title">Want to know more?</h2>
+            <h2 class="section-float-title serif mt-4 text-5xl font-bold tracking-[-.04em] sm:text-6xl" data-i18n="cta.title">Want to know more?</h2>
             <p class="mx-auto mt-4 max-w-lg text-sm leading-7 text-white/75 sm:text-base" data-i18n="cta.description">Have a question or want to learn more? We’d be happy to hear from you.</p>
             <a href="#contact" class="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-electric transition hover:-translate-y-0.5 hover:bg-blue-50"><span data-i18n="cta.sayHello">Say hello</span> <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
           </div>
@@ -985,6 +988,21 @@
       } else {
         featureSectionTitle.classList.add("is-in-view");
       }
+    }
+
+    const floatingSectionTitles = document.querySelectorAll(".section-float-title");
+    if ("IntersectionObserver" in window) {
+      const sectionTitleObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in-view");
+            sectionTitleObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.35 });
+      floatingSectionTitles.forEach((title) => sectionTitleObserver.observe(title));
+    } else {
+      floatingSectionTitles.forEach((title) => title.classList.add("is-in-view"));
     }
 
     const featureCarousel = document.getElementById("how-it-works");
