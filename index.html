@@ -303,6 +303,59 @@
     [class*="rounded-full"]:not(button):not([role="button"]):not(a) {
       border-radius: 6px !important;
     }
+    .feature-carousel { position: relative; }
+    .feature-track {
+      display: flex;
+      transition: transform .65s cubic-bezier(.22,.61,.36,1);
+      will-change: transform;
+    }
+    .feature-slide {
+      flex: 0 0 100%;
+      min-height: 360px;
+    }
+    .feature-slide-inner {
+      height: 100%;
+    }
+    .feature-carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      margin-top: 1.25rem;
+    }
+    .feature-dot {
+      width: 8px;
+      height: 8px;
+      border: 0;
+      border-radius: 999px;
+      background: #b8cdf2;
+      padding: 0;
+      transition: width .25s ease, background-color .25s ease;
+    }
+    .feature-dot.is-active {
+      width: 28px;
+      background: var(--electric);
+    }
+    .feature-arrow {
+      position: absolute;
+      z-index: 20;
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      transform: translateY(-50%);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.94);
+      color: var(--electric);
+      box-shadow: 0 10px 30px rgba(15,23,42,.10);
+    }
+    .feature-arrow--prev { left: -22px; }
+    .feature-arrow--next { right: -22px; }
+    @media (max-width: 639px) {
+      .feature-slide { min-height: 420px; }
+      .feature-arrow { width: 38px; height: 38px; }
+      .feature-arrow--prev { left: 8px; }
+      .feature-arrow--next { right: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -463,46 +516,45 @@
       <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div class="mx-auto max-w-2xl text-center">
           <h2 class="serif text-4xl font-bold tracking-[-.04em] text-slate-950 sm:text-5xl"><span data-i18n="features.title">Three simple steps to</span> <span class="text-electric" data-i18n="features.titleAccent">a better fit.</span></h2>
-          <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-600" data-i18n="features.description">Tell us what matters to you, and we’ll help you explore clothing and gear that may be a better fit.</p>
         </div>
 
-        <div id="how-it-works" class="mt-14 grid gap-4 md:grid-cols-6 md:auto-rows-[230px]">
-          <article class="card-lift relative overflow-hidden rounded-[2rem] border border-blue-100/80 bg-gradient-to-br from-[#eef7ff] to-white p-7 md:col-span-4 md:row-span-1 sm:p-9">
-            <div class="absolute -right-8 -top-14 h-64 w-64 rounded-full bg-sky/20 blur-3xl"></div>
-            <div class="relative flex h-full flex-col justify-between sm:flex-row sm:items-center">
-              <div class="max-w-sm">
-                <h3 class="serif text-2xl font-bold text-slate-950" data-i18n="features.step1Title">Camera-guided Scan Preview</h3>
-                <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="features.step1Description">A short camera preview introduces your fit profile. Demo measurements are illustrative estimates, not camera-derived.</p>
+        <div id="how-it-works" class="feature-carousel mt-10 overflow-hidden rounded-[2.25rem]" aria-roledescription="carousel">
+          <button type="button" class="feature-arrow feature-arrow--prev grid place-items-center rounded-full" data-i18n-aria="features.previousStep" aria-label="Previous step"><i data-lucide="arrow-left" class="h-5 w-5"></i></button>
+          <button type="button" class="feature-arrow feature-arrow--next grid place-items-center rounded-full" data-i18n-aria="features.nextStep" aria-label="Next step"><i data-lucide="arrow-right" class="h-5 w-5"></i></button>
+          <div class="feature-track">
+            <article class="feature-slide p-3 sm:p-5">
+              <div class="feature-slide-inner card-lift relative flex flex-col justify-center overflow-hidden rounded-[2rem] border border-blue-100/80 bg-gradient-to-br from-[#eef7ff] to-white p-8 sm:p-12">
+                <div class="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-sky/20 blur-3xl"></div>
+                <div class="relative max-w-2xl">
+                  <h3 class="serif text-3xl font-bold text-slate-950 sm:text-4xl" data-i18n="features.step1Title">Camera-guided Scan Preview</h3>
+                  <p class="mt-5 max-w-xl text-base leading-8 text-slate-600" data-i18n="features.step1Description">A short camera preview introduces your fit profile. Demo measurements are illustrative estimates, not camera-derived.</p>
+                </div>
               </div>
-              <div class="relative mt-6 flex h-28 w-36 shrink-0 items-center justify-center sm:mt-0">
-                <div class="absolute h-24 w-24 rounded-full border border-bright/20"></div><div class="absolute h-16 w-16 rounded-full border border-bright/30"></div>
-                <span class="absolute right-1 top-4 h-2 w-2 rounded-full bg-sky"></span><span class="absolute bottom-1 left-4 h-2 w-2 rounded-full bg-electric"></span>
+            </article>
+            <article class="feature-slide p-3 sm:p-5">
+              <div class="feature-slide-inner card-lift relative flex flex-col justify-center overflow-hidden rounded-[2rem] border border-blue-100/80 bg-white p-8 sm:p-12">
+                <div class="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-ice/50 blur-3xl"></div>
+                <div class="relative max-w-2xl">
+                  <h3 class="serif text-3xl font-bold text-slate-950 sm:text-4xl" data-i18n="features.step2Title">Custom Preferences</h3>
+                  <p class="mt-5 max-w-xl text-base leading-8 text-slate-600" data-i18n="features.step2Description">Share your style, fit preferences, and any comfort needs, such as sore feet.</p>
+                </div>
               </div>
-            </div>
-          </article>
-          <article class="card-lift relative overflow-hidden rounded-[2rem] border border-blue-100/80 bg-white p-7 md:col-span-2 md:row-span-2 sm:p-8">
-            <div class="absolute -right-14 -top-10 h-48 w-48 rounded-full bg-ice/50 blur-3xl"></div>
-            <div class="relative flex h-full flex-col">
-              <h3 class="serif text-2xl font-bold text-slate-950" data-i18n="features.step2Title">Custom Preferences</h3>
-              <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="features.step2Description">Share your style, fit preferences, and any comfort needs, such as sore feet.</p>
-              <div class="mt-auto space-y-2.5 pt-7">
-                <div class="rounded-xl border border-blue-100/80 bg-blue-50/50 px-3 py-2.5 text-xs font-medium text-slate-700" data-i18n="features.comfortFirst">Comfort comes first</div>
-                <div class="rounded-xl border border-blue-100/80 bg-blue-50/50 px-3 py-2.5 text-xs font-medium text-slate-700" data-i18n="features.yourStyle">Your style, your call</div>
-                <div class="rounded-xl border border-blue-100/80 bg-blue-50/50 px-3 py-2.5 text-xs font-medium text-slate-700" data-i18n="features.fitAdjustments">Fit adjustments</div>
+            </article>
+            <article class="feature-slide p-3 sm:p-5">
+              <div class="feature-slide-inner card-lift relative flex flex-col justify-center overflow-hidden rounded-[2rem] border border-blue-100/80 bg-gradient-to-br from-white to-[#f0f8ff] p-8 sm:p-12">
+                <div class="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-bright/10 blur-3xl"></div>
+                <div class="relative max-w-2xl">
+                  <h3 class="serif text-3xl font-bold text-slate-950 sm:text-4xl" data-i18n="features.step3Title">Clothing &amp; Gear Suggestions</h3>
+                  <p class="mt-5 max-w-xl text-base leading-8 text-slate-600" data-i18n="features.step3Description">See clothing and gear suggestions based on what you shared, including supportive insoles if you mention sore feet.</p>
+                </div>
               </div>
-            </div>
-          </article>
-          <article class="card-lift relative overflow-hidden rounded-[2rem] border border-blue-100/80 bg-gradient-to-br from-white to-[#f0f8ff] p-7 md:col-span-4 md:row-span-1 sm:p-9">
-            <div class="absolute -right-8 -top-12 h-56 w-56 rounded-full bg-bright/10 blur-3xl"></div>
-            <div class="relative flex h-full flex-col justify-between sm:flex-row sm:items-center">
-              <div class="max-w-sm">
-                <h3 class="serif text-2xl font-bold text-slate-950" data-i18n="features.step3Title">Clothing &amp; Gear Suggestions</h3>
-                <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="features.step3Description">See clothing and gear suggestions based on what you shared, including supportive insoles if you mention sore feet.</p>
-              </div>
-              <div class="mt-6 flex items-center gap-2 sm:mt-0">
-              </div>
-            </div>
-          </article>
+            </article>
+          </div>
+          <div class="feature-carousel-controls" role="tablist" data-i18n-aria="features.stepsLabel" aria-label="Feature steps">
+            <button type="button" class="feature-dot is-active" role="tab" data-i18n-aria="features.stepOne" aria-label="Step 1" aria-selected="true" data-feature-index="0"></button>
+            <button type="button" class="feature-dot" role="tab" data-i18n-aria="features.stepTwo" aria-label="Step 2" aria-selected="false" data-feature-index="1"></button>
+            <button type="button" class="feature-dot" role="tab" data-i18n-aria="features.stepThree" aria-label="Step 3" aria-selected="false" data-feature-index="2"></button>
+          </div>
         </div>
       </div>
       <div class="wave-divider" aria-hidden="true">
@@ -913,6 +965,56 @@
       }, { threshold: 0.25 });
       titleObserver.observe(heading);
     });
+
+    const featureCarousel = document.getElementById("how-it-works");
+    if (featureCarousel) {
+      const featureTrack = featureCarousel.querySelector(".feature-track");
+      const featureSlides = Array.from(featureCarousel.querySelectorAll(".feature-slide"));
+      const featureDots = Array.from(featureCarousel.querySelectorAll(".feature-dot"));
+      const featurePrev = featureCarousel.querySelector(".feature-arrow--prev");
+      const featureNext = featureCarousel.querySelector(".feature-arrow--next");
+      let featureIndex = 0;
+      let featureTimer;
+      let touchStartX = 0;
+
+      const showFeature = (index, restartTimer = true) => {
+        featureIndex = (index + featureSlides.length) % featureSlides.length;
+        featureTrack.style.transform = `translateX(-${featureIndex * 100}%)`;
+        featureDots.forEach((dot, dotIndex) => {
+          const active = dotIndex === featureIndex;
+          dot.classList.toggle("is-active", active);
+          dot.setAttribute("aria-selected", String(active));
+        });
+        if (restartTimer) startFeatureTimer();
+      };
+
+      const startFeatureTimer = () => {
+        window.clearInterval(featureTimer);
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        featureTimer = window.setInterval(() => showFeature(featureIndex + 1, false), 6500);
+      };
+
+      featurePrev.addEventListener("click", () => showFeature(featureIndex - 1));
+      featureNext.addEventListener("click", () => showFeature(featureIndex + 1));
+      featureDots.forEach((dot) => {
+        dot.addEventListener("click", () => showFeature(Number(dot.dataset.featureIndex)));
+      });
+      featureCarousel.addEventListener("mouseenter", () => window.clearInterval(featureTimer));
+      featureCarousel.addEventListener("mouseleave", startFeatureTimer);
+      featureCarousel.addEventListener("touchstart", (event) => {
+        touchStartX = event.changedTouches[0].clientX;
+      }, { passive: true });
+      featureCarousel.addEventListener("touchend", (event) => {
+        const distance = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(distance) > 45) showFeature(featureIndex + (distance < 0 ? 1 : -1));
+      }, { passive: true });
+      featureCarousel.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") showFeature(featureIndex - 1);
+        if (event.key === "ArrowRight") showFeature(featureIndex + 1);
+      });
+      featureCarousel.setAttribute("tabindex", "0");
+      showFeature(0);
+    }
 
     const fitForm = document.getElementById("fit-form");
     const scannerView = document.getElementById("demo-scanner");
