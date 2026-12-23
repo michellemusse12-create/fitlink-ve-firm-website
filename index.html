@@ -290,6 +290,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .feature-section-title { opacity: 1; transform: none; }
     }
     /* Preview override: slightly round all interactive button treatments. */
     button,
@@ -318,6 +319,15 @@
       box-shadow:
         0 24px 60px rgba(6, 73, 245, .20),
         0 8px 22px rgba(13, 61, 143, .12);
+    }
+    .feature-section-title {
+      opacity: 0;
+      transform: translateY(-28px);
+      transition: opacity .75s ease, transform .75s cubic-bezier(.22,.61,.36,1);
+    }
+    .feature-section-title.is-in-view {
+      opacity: 1;
+      transform: translateY(0);
     }
     .feature-carousel-controls {
       display: flex;
@@ -509,7 +519,7 @@
       <div class="absolute -right-40 top-20 h-96 w-96 rounded-full bg-ice/35 blur-3xl"></div>
       <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div class="mx-auto max-w-2xl text-center">
-          <h2 class="serif text-4xl font-bold tracking-[-.04em] text-slate-950 sm:text-5xl"><span data-i18n="features.title">Three simple steps to</span> <span class="text-electric" data-i18n="features.titleAccent">a better fit.</span></h2>
+          <h2 id="feature-section-title" class="feature-section-title serif text-5xl font-bold tracking-[-.04em] text-slate-950 sm:text-6xl"><span data-i18n="features.title">Three simple steps to</span> <span class="text-electric" data-i18n="features.titleAccent">a better fit.</span></h2>
         </div>
 
         <div id="how-it-works" class="feature-carousel mt-10 overflow-hidden rounded-[2.25rem]" aria-roledescription="carousel">
@@ -959,6 +969,23 @@
       }, { threshold: 0.25 });
       titleObserver.observe(heading);
     });
+
+    const featureSectionTitle = document.getElementById("feature-section-title");
+    if (featureSectionTitle) {
+      if ("IntersectionObserver" in window) {
+        const featureTitleObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              featureSectionTitle.classList.add("is-in-view");
+              featureTitleObserver.disconnect();
+            }
+          });
+        }, { threshold: 0.35 });
+        featureTitleObserver.observe(featureSectionTitle);
+      } else {
+        featureSectionTitle.classList.add("is-in-view");
+      }
+    }
 
     const featureCarousel = document.getElementById("how-it-works");
     if (featureCarousel) {
