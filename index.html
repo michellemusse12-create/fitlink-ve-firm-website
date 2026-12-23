@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fdfdfd" />
-  <meta name="description" content="FitLink helps you find clothing and gear that suit your fit, style, and comfort needs." />
-  <title>FitLink | Freedom to Feel</title>
+  <meta name="description" content="FitLink helps you find clothing and gear that suit your fit, style, and comfort needs." data-i18n-content="meta.description" />
+  <title data-i18n="meta.title">FitLink | Freedom to Feel</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -256,6 +256,9 @@
     .brand-mark text { fill: currentColor; }
     .fitlink-logo { display: block; width: clamp(88px, 10vw, 112px); height: auto; max-height: 72px; object-fit: contain; }
     .fitlink-logo-footer { width: 176px; max-height: 118px; }
+    #language-switcher-trigger { max-width: 150px; }
+    #language-switcher-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    html[dir="rtl"] .language-menu { right: auto; left: 0; text-align: right; }
     .contact-icon {
       border-radius: 9999px;
       background: var(--electric);
@@ -298,8 +301,8 @@
   </svg>
   <header class="fixed inset-x-0 top-0 z-50 border-b border-slate-200/60 bg-paper/75 backdrop-blur-xl">
     <nav class="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8" aria-label="Main navigation" data-i18n-aria="nav.main">
-      <a href="#home" class="group flex items-center gap-2.5" aria-label="FitLink home" data-i18n-aria="nav.home">
-        <img id="fitlink-logo-header" class="fitlink-logo transition-transform group-hover:scale-[1.02]" src="./fitlink-logo.png" alt="FitLink — Freedom to Feel" />
+      <a href="/" class="group flex items-center gap-2.5" aria-label="FitLink home" data-i18n-aria="nav.home">
+        <img id="fitlink-logo-header" class="fitlink-logo transition-transform group-hover:scale-[1.02]" src="./fitlink-logo-transparent.png" alt="FitLink — Freedom to Feel" />
       </a>
 
       <div class="hidden items-center gap-9 md:flex">
@@ -311,19 +314,55 @@
         <a class="text-sm font-medium text-slate-600 transition hover:text-electric" href="#contact" data-i18n="nav.contact">Contact</a>
       </div>
 
-      <div class="flex items-center gap-2">
-        <label for="language-switcher" class="sr-only" data-i18n="language.select">Select language</label>
-        <select id="language-switcher" class="h-10 rounded-full border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-electric focus:ring-4 focus:ring-blue-100" aria-label="Select language" data-i18n-aria="language.select">
+      <div id="language-combobox" class="relative" role="combobox" aria-haspopup="listbox" aria-expanded="false">
+        <label for="language-search" class="sr-only" data-i18n="language.select">Select language</label>
+        <select id="language-switcher" class="sr-only" tabindex="-1" aria-hidden="true">
           <option value="en">English</option>
+          <option value="zh">中文</option>
           <option value="es">Español</option>
-          <option value="de">Deutsch</option>
+          <option value="ar">العربية</option>
           <option value="fr">Français</option>
+          <option value="pt">Português</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="de">Deutsch</option>
+          <option value="tr">Türkçe</option>
+          <option value="ko">한국어</option>
+          <option value="it">Italiano</option>
+          <option value="mg">Malagasy</option>
+          <option value="nl">Nederlands</option>
+          <option value="ro">Română</option>
+          <option value="hu">Magyar</option>
+          <option value="sv">Svenska</option>
+          <option value="cs">Čeština</option>
+          <option value="sr">Српски</option>
+          <option value="bg">Български</option>
+          <option value="sq">Shqip</option>
+          <option value="zgh">ⵜⴰⵎⴰⵣⵉⵖⵜ / Tamazight</option>
+          <option value="da">Dansk</option>
+          <option value="fi">Suomi</option>
+          <option value="no">Norsk</option>
+          <option value="sk">Slovenčina</option>
+          <option value="hr">Hrvatski</option>
+          <option value="lt">Lietuvių</option>
+          <option value="bs">Bosanski</option>
+          <option value="sl">Slovenščina</option>
+          <option value="cnr">Crnogorski</option>
+          <option value="lb">Lëtzebuergesch</option>
+          <option value="rm">Rumantsch</option>
         </select>
+        <button id="language-switcher-trigger" type="button" class="flex h-10 min-w-[108px] items-center justify-between gap-2 rounded-full border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-electric focus:ring-4 focus:ring-blue-100" aria-label="Select language" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-menu" data-i18n-aria="language.select">
+          <span id="language-switcher-label">English</span>
+          <svg aria-hidden="true" class="h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 20 20" fill="none"><path d="m6 8 4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="language-menu" class="language-menu absolute right-0 top-[calc(100%+.5rem)] z-[60] w-[260px] max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_16px_50px_rgba(15,23,42,.16)]" hidden>
+          <input id="language-search" type="text" autocomplete="off" class="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none placeholder:text-slate-400 focus:border-electric focus:ring-4 focus:ring-blue-100" placeholder="Search language..." data-i18n-placeholder="language.searchPlaceholder" aria-label="Search language" data-i18n-aria="language.searchPlaceholder" />
+          <ul id="language-list" class="mt-2 max-h-64 overflow-y-auto" role="listbox" aria-label="Languages" data-i18n-aria="language.select"></ul>
+        </div>
       </div>
       <a href="#fit-demo" class="hidden items-center gap-2 rounded-full bg-electric px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(0,75,251,.22)] transition hover:-translate-y-0.5 hover:bg-[#003ed5] hover:shadow-glow sm:inline-flex" data-i18n="nav.tryDemo">
         Try the demo <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
       </a>
-      <button id="menu-button" class="grid h-10 w-10 place-items-center rounded-full border border-slate-200 text-slate-700 md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+      <button id="menu-button" class="grid h-10 w-10 place-items-center rounded-full border border-slate-200 text-slate-700 md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" data-i18n-aria="nav.openMenu">
         <i data-lucide="menu" class="h-5 w-5"></i>
       </button>
     </nav>
@@ -367,11 +406,11 @@
             <div class="hero-grid absolute inset-0 opacity-60"></div>
             <div class="absolute inset-0 opacity-60" style="background:radial-gradient(circle at 50% 45%,rgba(89,178,253,.30),transparent 40%)"></div>
             <div class="hero-profile-badge absolute left-6 top-6 flex items-center gap-2 rounded-full px-3 py-2 text-[10px] font-semibold uppercase tracking-[.15em] text-slate-600 backdrop-blur">
-              <span class="h-1.5 w-1.5 rounded-full bg-electric"></span> Fit profile
+              <span class="h-1.5 w-1.5 rounded-full bg-electric"></span> <span data-i18n="hero.fitProfile">Fit profile</span>
             </div>
             <div class="hero-body absolute inset-x-0 z-10 flex justify-center">
               <div class="relative flex h-full w-[46%] items-center justify-center">
-                <svg class="relative z-10 h-full w-auto max-w-full text-[#2289FD] drop-shadow-[0_14px_20px_rgba(0,75,251,.14)]" viewBox="0 0 220 380" fill="none" aria-label="Anatomical body outline illustration" role="img">
+                <svg class="relative z-10 h-full w-auto max-w-full text-[#2289FD] drop-shadow-[0_14px_20px_rgba(0,75,251,.14)]" viewBox="0 0 220 380" fill="none" aria-label="Anatomical body outline illustration" role="img" data-i18n-aria="demo.bodyOutline">
                   <use href="#anatomical-body-outline"></use>
                   <path d="M110 77V250M79 74H141M76 108H144M71 170L109 180L149 170M76 237H144M79 250L153 361" stroke="#004BFB" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="4 5"/>
                   <circle cx="110" cy="180" r="3.5" fill="#004BFB"/><circle cx="76" cy="237" r="3.5" fill="#2289FD"/><circle cx="144" cy="237" r="3.5" fill="#2289FD"/>
@@ -393,6 +432,7 @@
             </div>
           </div>
         </div>
+        <p class="mx-auto mt-8 max-w-3xl text-center text-xs leading-5 text-slate-500" data-i18n="footer.checkoutDisclaimer">Educational Virtual Enterprise simulation: no real money, payments, or physical orders are processed.</p>
       </div>
       <div class="wave-divider" aria-hidden="true">
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
@@ -438,9 +478,9 @@
               <h3 class="serif text-2xl font-bold text-slate-950" data-i18n="features.step2Title">Custom Preferences</h3>
               <p class="mt-3 text-sm leading-6 text-slate-600" data-i18n="features.step2Description">Share your style, fit preferences, and any comfort needs, such as sore feet.</p>
               <div class="mt-auto space-y-2.5 pt-7">
-                <div class="flex items-center gap-2 rounded-xl border border-blue-100/80 bg-blue-50/50 px-3 py-2.5 text-xs font-medium text-slate-700"><i data-lucide="heart-pulse" class="h-4 w-4 text-electric"></i> Comfort comes first</div>
-                <div class="flex items-center gap-2 rounded-xl border border-blue-100/80 bg-blue-50/50 px-3 py-2.5 text-xs font-medium text-slate-700"><i data-lucide="sliders-horizontal" class="h-4 w-4 text-electric"></i> Your style, your call</div>
-                <div class="flex items-center gap-2 rounded-xl border border-blue-100/80 bg-blue-50/50 px-3 py-2.5 text-xs font-medium text-slate-700"><i data-lucide="ruler" class="h-4 w-4 text-electric"></i> Fit adjustments</div>
+                <div class="flex items-center gap-2 rounded-xl border border-blue-100/80 bg-blue-50/50 px-3 py-2.5 text-xs font-medium text-slate-700"><i data-lucide="heart-pulse" class="h-4 w-4 text-electric"></i> <span data-i18n="features.comfortFirst">Comfort comes first</span></div>
+                <div class="flex items-center gap-2 rounded-xl border border-blue-100/80 bg-blue-50/50 px-3 py-2.5 text-xs font-medium text-slate-700"><i data-lucide="sliders-horizontal" class="h-4 w-4 text-electric"></i> <span data-i18n="features.yourStyle">Your style, your call</span></div>
+                <div class="flex items-center gap-2 rounded-xl border border-blue-100/80 bg-blue-50/50 px-3 py-2.5 text-xs font-medium text-slate-700"><i data-lucide="ruler" class="h-4 w-4 text-electric"></i> <span data-i18n="features.fitAdjustments">Fit adjustments</span></div>
               </div>
             </div>
           </article>
@@ -555,7 +595,7 @@
             </div>
             <div id="demo-viewfinder" class="demo-viewfinder relative flex min-h-[350px] items-center justify-center overflow-hidden rounded-[1.5rem] sm:min-h-[420px]">
               <div class="absolute inset-0 opacity-20" style="background-image:linear-gradient(rgba(6,73,245,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(6,73,245,.13) 1px,transparent 1px);background-size:34px 34px"></div>
-              <video id="camera-preview" class="camera-preview" autoplay muted playsinline aria-label="Live camera preview for the scan demo"></video>
+              <video id="camera-preview" class="camera-preview" autoplay muted playsinline aria-label="Live camera preview for the scan demo" data-i18n-aria="demo.cameraPreviewAria"></video>
               <div class="camera-overlay"></div>
               <span class="target-bracket target-bracket--tl"></span><span class="target-bracket target-bracket--tr"></span>
               <span class="target-bracket target-bracket--bl"></span><span class="target-bracket target-bracket--br"></span>
@@ -577,7 +617,7 @@
                 <p id="camera-caption" class="mt-1 text-[10px] font-semibold uppercase tracking-[.14em] text-slate-500" data-i18n="demo.cameraOff">Camera preview begins when you scan</p>
               </div>
             </div>
-            <p class="mt-3 text-xs leading-5 text-slate-500">Allow camera access to preview the scan. If you skip or deny it, an animated sample silhouette will run instead.</p>
+            <p class="mt-3 text-xs leading-5 text-slate-500" data-i18n="demo.cameraPermission">Allow camera access to preview the scan. If you skip or deny it, an animated sample silhouette will run instead.</p>
           </div>
         </div>
 
@@ -585,7 +625,7 @@
           <div class="flex flex-col justify-between gap-5 border-b border-blue-100/80 pb-7 sm:flex-row sm:items-center">
             <div>
               <span class="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-electric"><i data-lucide="circle-check" class="h-4 w-4"></i> <span data-i18n="demo.fitProfile">YOUR FIT PROFILE</span></span>
-              <h3 class="serif mt-4 text-3xl font-bold text-slate-950 sm:text-4xl">Freedom to <span class="text-electric">feel.</span></h3>
+              <h3 class="serif mt-4 text-3xl font-bold text-slate-950 sm:text-4xl"><span data-i18n="demo.resultFreedom">Freedom to</span> <span class="text-electric" data-i18n="hero.feel">feel.</span></h3>
               <p class="mt-2 text-sm leading-6 text-slate-500" data-i18n="demo.illustrative">Illustrative estimates from your height input, not measurements taken by the camera.</p>
             </div>
             <button id="rescan-button" type="button" class="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full border border-blue-200 bg-white px-4 py-2.5 text-sm font-semibold text-electric transition hover:bg-blue-50 sm:self-center"><i data-lucide="rotate-ccw" class="h-4 w-4"></i> <span data-i18n="demo.rescan">Scan again</span></button>
@@ -619,31 +659,31 @@
           <div class="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-sky/30 to-electric/5 blur-2xl"></div>
           <div class="glass relative rounded-[2rem] p-7 sm:p-10">
             <div class="mb-9 flex items-center justify-between">
-              <div><p class="text-xs font-semibold uppercase tracking-[.18em] text-slate-400">The FitLink difference</p><p class="serif mt-1 text-2xl font-bold text-slate-950">Made to feel like you.</p></div>
+              <div><p class="text-xs font-semibold uppercase tracking-[.18em] text-slate-400" data-i18n="about.difference">The FitLink difference</p><p class="serif mt-1 text-2xl font-bold text-slate-950" data-i18n="about.madeForYou">Made to feel like you.</p></div>
               <span class="grid h-12 w-12 place-items-center rounded-2xl bg-electric text-white"><i data-lucide="sparkles" class="h-6 w-6"></i></span>
             </div>
             <div class="space-y-5">
               <div class="flex gap-4">
                 <span class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-blue-50 text-electric"><i data-lucide="scan" class="h-4 w-4"></i></span>
-                <div><p class="text-sm font-semibold text-slate-900">More than a size label</p><p class="mt-1 text-sm leading-6 text-slate-500">Use your measurements and preferences to make a more informed choice.</p></div>
+                <div><p class="text-sm font-semibold text-slate-900" data-i18n="about.moreThanSize">More than a size label</p><p class="mt-1 text-sm leading-6 text-slate-500" data-i18n="about.measurementsHelp">Use your measurements and preferences to make a more informed choice.</p></div>
               </div>
               <div class="flex gap-4">
                 <span class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-blue-50 text-electric"><i data-lucide="heart-handshake" class="h-4 w-4"></i></span>
-                <div><p class="text-sm font-semibold text-slate-900">Comfort matters, too</p><p class="mt-1 text-sm leading-6 text-slate-500">Share what feels comfortable to you, from your personal style to foot support.</p></div>
+                <div><p class="text-sm font-semibold text-slate-900" data-i18n="about.comfortMatters">Comfort matters, too</p><p class="mt-1 text-sm leading-6 text-slate-500" data-i18n="about.comfortDescription">Share what feels comfortable to you, from your personal style to foot support.</p></div>
               </div>
             </div>
             <div class="mt-8 rounded-2xl bg-gradient-to-r from-electric to-bright p-5 text-white">
-              <p class="serif text-xl font-bold">Less guesswork. More comfort.</p>
-              <p class="mt-1 text-sm text-white/75">Start with what works for you.</p>
+              <p class="serif text-xl font-bold" data-i18n="about.lessGuesswork">Less guesswork. More comfort.</p>
+              <p class="mt-1 text-sm text-white/75" data-i18n="about.startWorks">Start with what works for you.</p>
             </div>
           </div>
         </div>
         <div class="max-w-xl">
-          <p class="mb-4 text-xs font-bold uppercase tracking-[.22em] text-electric">About FitLink</p>
-          <h2 class="serif text-4xl font-bold leading-[1.08] tracking-[-.04em] text-slate-950 sm:text-5xl">Finding clothes that fit shouldn’t feel like <span class="text-electric">a guessing game.</span></h2>
-          <p class="mt-6 text-base leading-8 text-slate-600">We’re FitLink, a Virtual Enterprises firm working on a simpler way to find clothing and gear. Our idea is straightforward: combine a camera-guided scan preview, your style preferences, and comfort needs to help narrow down the options.</p>
-          <p class="mt-4 text-base leading-8 text-slate-600">Maybe you’re looking for everyday clothes, sports gear, or insoles for sore feet. FitLink is designed to help you make a more informed choice, instead of guessing from a size label alone.</p>
-          <a href="#contact" class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-electric transition hover:gap-3">Get in touch <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+          <p class="mb-4 text-xs font-bold uppercase tracking-[.22em] text-electric" data-i18n="about.eyebrow">About FitLink</p>
+          <h2 class="serif text-4xl font-bold leading-[1.08] tracking-[-.04em] text-slate-950 sm:text-5xl"><span data-i18n="about.title">Finding clothes that fit shouldn’t feel like</span> <span class="text-electric" data-i18n="about.titleAccent">a guessing game.</span></h2>
+          <p class="mt-6 text-base leading-8 text-slate-600" data-i18n="about.paragraph1">We’re FitLink, a Virtual Enterprises firm working on a simpler way to find clothing and gear. Our idea is straightforward: combine a camera-guided scan preview, your style preferences, and comfort needs to help narrow down the options.</p>
+          <p class="mt-4 text-base leading-8 text-slate-600" data-i18n="about.paragraph2">Maybe you’re looking for everyday clothes, sports gear, or insoles for sore feet. FitLink is designed to help you make a more informed choice, instead of guessing from a size label alone.</p>
+          <a href="#contact" class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-electric transition hover:gap-3"><span data-i18n="about.getInTouch">Get in touch</span> <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
         </div>
       </div>
       <div class="wave-divider" aria-hidden="true">
@@ -765,8 +805,8 @@
     </div>
     <div class="relative z-10 mx-auto grid max-w-7xl gap-12 px-5 pb-14 pt-28 sm:px-8 md:grid-cols-[1fr_1.4fr] md:pb-16 md:pt-32">
       <div>
-        <a href="#home" class="inline-flex items-center gap-2.5" aria-label="FitLink home">
-          <img id="fitlink-logo-footer" class="fitlink-logo fitlink-logo-footer" src="./fitlink-logo.png" alt="FitLink — Freedom to Feel" />
+        <a href="/" class="inline-flex items-center gap-2.5" aria-label="FitLink home" data-i18n-aria="nav.home">
+          <img id="fitlink-logo-footer" class="fitlink-logo fitlink-logo-footer" src="./fitlink-logo-transparent.png" alt="FitLink — Freedom to Feel" />
         </a>
         <p class="mt-4 max-w-xs text-sm leading-6 text-slate-500" data-i18n="footer.description">Freedom to feel. Clothes and gear that feel more like you.</p>
       </div>
@@ -790,9 +830,9 @@
     </div>
     <div class="border-t border-slate-200/70">
       <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <span>© <span id="year"></span> FitLink. All rights reserved.</span>
-        <span>Thoughtful fit, made personal.</span>
-        <span>A Virtual Enterprise firm.</span>
+        <span><span data-i18n="footer.copyright">©</span> <span id="year"></span> FitLink. <span data-i18n="footer.rights">All rights reserved.</span></span>
+        <span data-i18n="footer.tagline">Thoughtful fit, made personal.</span>
+        <span data-i18n="footer.disclaimer">Fit Link is a student-run Virtual Enterprise (VE) simulated business. This e-commerce website is strictly for educational purposes; no real money, payments, or physical orders are processed.</span>
       </div>
     </div>
   </footer>
@@ -804,14 +844,14 @@
     menuButton.addEventListener("click", () => {
       const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
       menuButton.setAttribute("aria-expanded", String(!isExpanded));
-      menuButton.setAttribute("aria-label", isExpanded ? "Open navigation menu" : "Close navigation menu");
+      menuButton.setAttribute("aria-label", I18n.t(isExpanded ? "nav.openMenu" : "nav.closeMenu"));
       mobileMenu.classList.toggle("hidden", isExpanded);
     });
     mobileMenu.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         mobileMenu.classList.add("hidden");
         menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Open navigation menu");
+        menuButton.setAttribute("aria-label", I18n.t("nav.openMenu"));
       });
     });
     document.getElementById("year").textContent = new Date().getFullYear();
@@ -917,10 +957,10 @@
     };
 
     const catalog = [
-      { name: "Everyday Crew Tee", categoryKey: "catalog.classicCotton", kind: "tee", color: "#1761df", tone: "#dfedff", chart: "tops", cut: "true-to-size", price: "$28 USD", descriptionKey: "catalog.everydayTeeDescription" },
-      { name: "Relaxed Weekend Tee", categoryKey: "catalog.relaxedFit", kind: "tee", color: "#58a4ed", tone: "#eaf5ff", chart: "tops", cut: "oversized", price: "$32 USD", descriptionKey: "catalog.relaxedTeeDescription" },
-      { name: "Everyday Fleece Hoodie", categoryKey: "catalog.midweightLayer", kind: "hoodie", color: "#3158b8", tone: "#e5ebfa", chart: "tops", cut: "oversized", price: "$58 USD", descriptionKey: "catalog.hoodieDescription" },
-      { name: "Move Easy Joggers", categoryKey: "catalog.softStretch", kind: "joggers", color: "#183f82", tone: "#e2efff", chart: "bottoms", cut: "athletic", price: "$46 USD", descriptionKey: "catalog.joggersDescription" }
+      { nameKey: "catalog.everydayCrewTee", categoryKey: "catalog.classicCotton", kind: "tee", color: "#1761df", tone: "#dfedff", chart: "tops", cut: "true-to-size", price: "$28 USD", descriptionKey: "catalog.everydayTeeDescription" },
+      { nameKey: "catalog.relaxedWeekendTee", categoryKey: "catalog.relaxedFit", kind: "tee", color: "#58a4ed", tone: "#eaf5ff", chart: "tops", cut: "oversized", price: "$32 USD", descriptionKey: "catalog.relaxedTeeDescription" },
+      { nameKey: "catalog.everydayFleeceHoodie", categoryKey: "catalog.midweightLayer", kind: "hoodie", color: "#3158b8", tone: "#e5ebfa", chart: "tops", cut: "oversized", price: "$58 USD", descriptionKey: "catalog.hoodieDescription" },
+      { nameKey: "catalog.moveEasyJoggers", categoryKey: "catalog.softStretch", kind: "joggers", color: "#183f82", tone: "#e2efff", chart: "bottoms", cut: "athletic", price: "$46 USD", descriptionKey: "catalog.joggersDescription" }
     ];
 
     const garmentShapes = {
@@ -946,9 +986,9 @@
 
     async function startCamera() {
       if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
-        cameraMode.textContent = "SAMPLE MODE";
-        document.getElementById("camera-caption").textContent = "Sample scan preview · camera off";
-        scanStatus.textContent = "Camera is unavailable here. Running the sample scan.";
+        cameraMode.textContent = I18n.t("demo.sampleMode");
+        document.getElementById("camera-caption").textContent = I18n.t("demo.sampleCameraOff");
+        scanStatus.textContent = I18n.t("demo.cameraUnavailableSample");
         return false;
       }
 
@@ -961,16 +1001,15 @@
         await cameraPreview.play();
         cameraPreview.classList.add("is-active");
         viewfinder.classList.add("camera-active");
-        cameraMode.textContent = "CAMERA ON";
-        document.getElementById("camera-caption").textContent = "Live camera preview · video stays on this device";
-        scanStatus.textContent = "Camera ready. Hold a comfortable pose.";
+        cameraMode.textContent = I18n.t("demo.cameraOn");
+        document.getElementById("camera-caption").textContent = I18n.t("demo.liveCameraCaption");
+        scanStatus.textContent = I18n.t("demo.cameraReady");
         return true;
       } catch (error) {
         stopCamera();
-        cameraMode.textContent = "SAMPLE MODE";
-        document.getElementById("camera-caption").textContent = "Sample scan preview · camera off";
-        const reason = error instanceof Error ? error.name : "permission unavailable";
-        scanStatus.textContent = `Camera unavailable (${reason}). Running the sample scan instead.`;
+        cameraMode.textContent = I18n.t("demo.sampleMode");
+        document.getElementById("camera-caption").textContent = I18n.t("demo.sampleCameraOff");
+        scanStatus.textContent = `${I18n.t("demo.cameraUnavailable")}. ${I18n.t("demo.runningSample")}`;
         return false;
       }
     }
@@ -1039,7 +1078,7 @@
         const image = document.createElement("img");
         image.className = "product-artwork";
         image.src = productArtwork(product);
-        image.alt = `Illustration of the ${product.name}`;
+        image.alt = `${I18n.t("demo.productIllustration")} ${I18n.t(product.nameKey)}`;
         image.loading = "lazy";
         const details = document.createElement("div");
         details.className = "p-4";
@@ -1054,7 +1093,7 @@
         meta.append(category, score);
         const name = document.createElement("h5");
         name.className = "mt-3 text-base font-bold text-slate-900";
-        name.textContent = product.name;
+        name.textContent = I18n.t(product.nameKey);
         const description = document.createElement("p");
         description.className = "mt-1 min-h-10 text-sm leading-5 text-slate-600";
         description.textContent = I18n.t(product.descriptionKey);
@@ -1086,8 +1125,8 @@
       resultsView.classList.remove("hidden");
       scannerView.classList.add("hidden");
       stopCamera();
-      cameraMode.textContent = "SCAN COMPLETE";
-      document.getElementById("camera-caption").textContent = "Preview ended · no video was uploaded";
+      cameraMode.textContent = I18n.t("demo.scanCompleteCaps");
+      document.getElementById("camera-caption").textContent = I18n.t("demo.previewEnded");
       resultsView.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
@@ -1118,23 +1157,23 @@
       const profile = {
         fitStyle: document.getElementById("fit-style").value,
         fitStyleLabel: document.getElementById("fit-style").selectedOptions[0].textContent,
-        profile: document.getElementById("fit-profile").value,
+        profile: document.getElementById("fit-profile").selectedOptions[0].textContent,
         height: Number(document.getElementById("fit-height").value),
         supportOptions: supportOptions.filter((option) => option.checked)
       };
       scanButton.disabled = true;
-      scanButton.querySelector("span").textContent = "Starting camera…";
+      scanButton.querySelector("span").textContent = I18n.t("demo.startingCamera");
       scanSuccess.classList.add("hidden");
       scanSuccess.classList.remove("flex");
       viewfinder.classList.add("is-scanning");
       fitForm.querySelectorAll("input, select").forEach((control) => { control.disabled = true; });
 
       const hasCamera = await startCamera();
-      scanButton.querySelector("span").textContent = "Scanning…";
-      if (hasCamera) scanStatus.textContent = "Following the scan guide…";
+      scanButton.querySelector("span").textContent = I18n.t("demo.scanning");
+      if (hasCamera) scanStatus.textContent = I18n.t("demo.scanGuide");
       activeScanTimer = window.setTimeout(() => {
         viewfinder.classList.remove("is-scanning");
-        scanStatus.textContent = "Scan preview complete";
+        scanStatus.textContent = I18n.t("demo.scanComplete");
         displayResults(profile);
         activeScanTimer = undefined;
       }, 3000);
@@ -1151,18 +1190,18 @@
       scanSuccess.classList.remove("flex");
       fitForm.querySelectorAll("input, select").forEach((control) => { control.disabled = false; });
       scanButton.disabled = false;
-      scanButton.querySelector("span").textContent = "Start Body Scan";
-      scanStatus.textContent = "Ready when you are";
-      cameraMode.textContent = "READY";
-      document.getElementById("camera-caption").textContent = "Camera preview begins when you scan";
+      scanButton.querySelector("span").textContent = I18n.t("demo.startScan");
+      scanStatus.textContent = I18n.t("demo.readyStatus");
+      cameraMode.textContent = I18n.t("demo.ready");
+      document.getElementById("camera-caption").textContent = I18n.t("demo.cameraOff");
     });
 
     document.addEventListener("visibilitychange", () => {
       if (document.hidden && activeStream) {
         stopCamera();
-        cameraMode.textContent = "CAMERA PAUSED";
-        document.getElementById("camera-caption").textContent = "Camera paused · preview stopped";
-        scanStatus.textContent = "Camera paused while this tab is in the background.";
+        cameraMode.textContent = I18n.t("demo.cameraPausedCaps");
+        document.getElementById("camera-caption").textContent = I18n.t("demo.cameraPausedCaption");
+        scanStatus.textContent = I18n.t("demo.cameraPaused");
       }
     });
     window.addEventListener("pagehide", stopCamera);
